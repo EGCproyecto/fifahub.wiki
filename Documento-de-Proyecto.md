@@ -10,7 +10,7 @@
 **Fecha de última edición:** `<15-12-2025>`
 
 ### Equipo
-- **<Blanes Boncahera, Urbano>**  — <urbblabon@alum.us.es>
+- **<Blanes Bonachera, Urbano>**  — <urbblabon@alum.us.es>
 - **<Reyes Zájara, Daniel>**  — <danreyzaj@alum.us.es>
 - **<Moraga, Germán>**  — <email si aplica>
 - **<García Eslava, Sergio>**  — <sergaresl@alum.us.es>
