@@ -32,7 +32,7 @@ Código: https://github.com/EGCproyecto/fifahub
 | Miembro del equipo | Horas | Commits | LoC | Test | Issues | Work Item | Dificultad |
 |---|---:|---:|---:|---:|---:|---|:---:|
 | <Blanes Bonachera, Urbano> | <Muchas> | <46+5> | <-> | <-> | <12> | <WI-92)> | </M/> |
-| <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
+| <Reyes Zájara, Daniel> | <Muchas> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
