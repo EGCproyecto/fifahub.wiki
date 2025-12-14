@@ -13,7 +13,7 @@
 - **<Blanes Boncahera, Urbano>**  — <urbblabon@alum.us.es>
 - **<Reyes Zájara, Daniel>**  — <danreyzaj@alum.us.es>
 - **<Moraga, Germán>**  — <email si aplica>
-- **<García, Sergio>**  — <email si aplica>
+- **<García Eslava, Sergio>**  — <sergaresl@alum.us.es>
 - **<Lozano, Javier>**  — <email si aplica>
 - **<Apellido, Iván>**  — <email si aplica>
 
@@ -33,7 +33,7 @@ Código: https://github.com/EGCproyecto/fifahub
 |---|---:|---:|---:|---:|---:|---|:---:|
 | <Blanes Bonachera, Urbano> | <Muchas> | <46+5> | <-> | <-> | <12> | <WI-92)> | </M/> |
 | <Reyes Zájara, Daniel> | <Muchas> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
-| <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
+| <García Eslava, Sergio> | <Muchas> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
