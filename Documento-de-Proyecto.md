@@ -79,6 +79,34 @@ Incluye enlaces directos a evidencias:
 - Tests (según stack):
   - `pytest -q` / `mvn test` / `npm test` / etc.
 
+#!/bin/bash
+# tabla_resumen_rapida.sh
+
+echo "| Miembro    | Commits | LoC Añadidas | LoC Eliminadas | LoC Netas | Archivos |"
+echo "|------------|---------|--------------|----------------|-----------|----------|"
+
+AUTHORS=("Sergio" "Urbano" "Daniel" "Ivan" "German" "Javier")
+
+for author in "${AUTHORS[@]}"; do
+  commits=$(git log --author="$author" --since="2024-09-01" --all --oneline | wc -l)
+  
+  stats=$(git log --author="$author" --pretty=tformat: --numstat --since="2024-09-01" --all -- \
+    'app/**/*.py' 'rosemary/**/*.py' 'app/**/*.js' 'app/**/*.html' 'app/**/*.css' \
+    ':!migrations/' ':!node_modules/' ':!fifaenv/' ':!venv/' | \
+    awk '{ add += $1; subs += $2; loc += $1 - $2 } END { printf "%d|%d|%d", add, subs, loc }')
+  
+  files=$(git log --author="$author" --name-only --since="2024-09-01" --all -- \
+    'app/**/*.py' 'rosemary/**/*.py' 'app/**/*.js' 'app/**/*.html' 'app/**/*.css' | \
+    grep -E '\.(py|js|html|css)$' | sort | uniq | wc -l)
+  
+  IFS='|' read -r added removed net <<< "$stats"
+  printf "| %-10s | %7d | %12d | %14d | %9d | %8d |\n" "$author" "$commits" "$added" "$removed" "$net" "$files"
+done
+
+echo ""
+echo "Comandos de verificación disponibles en el script completo."
+
+
 ---
 
 
