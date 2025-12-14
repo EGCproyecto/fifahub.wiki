@@ -11,7 +11,7 @@
 
 ### Equipo
 - **<Blanes Boncahera, Urbano>**  — <urbblabon@alum.us.es>
-- **<Reyes Zájara, Daniel>**  — <email si aplica>
+- **<Reyes Zájara, Daniel>**  — <danreyzaj@alum.us.es>
 - **<Moraga, Germán>**  — <email si aplica>
 - **<García, Sergio>**  — <email si aplica>
 - **<Lozano, Javier>**  — <email si aplica>
