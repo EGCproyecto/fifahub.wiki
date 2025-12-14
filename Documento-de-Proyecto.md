@@ -33,7 +33,7 @@ Código: https://github.com/EGCproyecto/fifahub
 |---|---:|---:|---:|---:|---:|---|:---:|
 | Blanes Bonachera, Urbano | Muchas | 46+5 | <-> | <-> | 12 | WI-92/ WI-Datasets | M/H |
 | Reyes Zájara, Daniel | Muchas | 32 | <-> | 41 | 16 | WI-89/WI-fakenodo | H/M |
-| García Eslava, Sergio | Muchas | <69> | <YY> | <ZZ> | 21 | <WI principal (enlace)> | <H/M/L> |
+| García Eslava, Sergio | Muchas | 69 | <YY> | <ZZ> | 21 | <WI principal (enlace)> | <H/M/L> |
 | <Frutos Raigon, Iván> | Muchas | 20 | <YY> | 17 | 12 | WI-98/Recommendation Service WI 69 — Perfil de usuario| H/L |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
@@ -63,12 +63,8 @@ Incluye enlaces directos a evidencias:
 - **Work Items (fuente):** <enlaces a issues/epics/WI>
 
 > Sugerencia: guarda capturas o exports en `docs/evidencias/` y enlázalos aquí.
-> - `docs/evidencias/commits_contributors.png`
-> - `docs/evidencias/cloc_report.txt`
-> - `docs/evidencias/tests_report.png`
+> - Métricas de Contribución del Equipo](Metricas-de-Contribucion)
 
-### (Opcional) Comandos reproducibles usados para medir
-> Incluye lo que *de verdad* hayáis ejecutado.
 
 - Commits por autor:
   - `git shortlog -s -n`
@@ -78,34 +74,6 @@ Incluye enlaces directos a evidencias:
   - `cloc . --exclude-dir=node_modules,dist,build,.venv --by-file`
 - Tests (según stack):
   - `pytest -q` / `mvn test` / `npm test` / etc.
-
-#!/bin/bash
-# tabla_resumen_rapida.sh
-
-echo "| Miembro    | Commits | LoC Añadidas | LoC Eliminadas | LoC Netas | Archivos |"
-echo "|------------|---------|--------------|----------------|-----------|----------|"
-
-AUTHORS=("Sergio" "Urbano" "Daniel" "Ivan" "German" "Javier")
-
-for author in "${AUTHORS[@]}"; do
-  commits=$(git log --author="$author" --since="2024-09-01" --all --oneline | wc -l)
-  
-  stats=$(git log --author="$author" --pretty=tformat: --numstat --since="2024-09-01" --all -- \
-    'app/**/*.py' 'rosemary/**/*.py' 'app/**/*.js' 'app/**/*.html' 'app/**/*.css' \
-    ':!migrations/' ':!node_modules/' ':!fifaenv/' ':!venv/' | \
-    awk '{ add += $1; subs += $2; loc += $1 - $2 } END { printf "%d|%d|%d", add, subs, loc }')
-  
-  files=$(git log --author="$author" --name-only --since="2024-09-01" --all -- \
-    'app/**/*.py' 'rosemary/**/*.py' 'app/**/*.js' 'app/**/*.html' 'app/**/*.css' | \
-    grep -E '\.(py|js|html|css)$' | sort | uniq | wc -l)
-  
-  IFS='|' read -r added removed net <<< "$stats"
-  printf "| %-10s | %7d | %12d | %14d | %9d | %8d |\n" "$author" "$commits" "$added" "$removed" "$net" "$files"
-done
-
-echo ""
-echo "Comandos de verificación disponibles en el script completo."
-
 
 ---
 
