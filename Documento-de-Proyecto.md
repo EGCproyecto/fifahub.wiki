@@ -31,7 +31,7 @@ Código: https://github.com/EGCproyecto/fifahub
 
 | Miembro del equipo | Horas | Commits | LoC | Test | Issues | Work Item | Dificultad |
 |---|---:|---:|---:|---:|---:|---|:---:|
-| Blanes Bonachera, Urbano | Muchas | 46+5 | <-> | <-> | 12 | WI-92 | M |
+| Blanes Bonachera, Urbano | Muchas | 46+5 | <-> | <-> | 12 | WI-92/ WI-Datasets | M |
 | Reyes Zájara, Daniel | Muchas | 32 | <-> | 41 | 16 | WI-89/WI-fakenodo | H/M |
 | García Eslava, Sergio | Muchas | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
