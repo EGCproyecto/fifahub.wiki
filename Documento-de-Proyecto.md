@@ -83,7 +83,8 @@ Incluye enlaces directos a evidencias:
 
 
 
-3. Resumen ejecutivo
+**3. Resumen ejecutivo**
+
 3.1 Objetivo
 
 El proyecto FIFAHUB tiene como objetivo aplicar de forma práctica los conceptos fundamentales de Evolución y Gestión de la Configuración (EGC) sobre un sistema software real, tomando como base el repositorio original UVLHub y adaptándolo al contexto de datos del videojuego FIFA. El propósito principal es aprender y demostrar, a través de evidencia real de trabajo (issues, commits, métricas y despliegues), la correcta gestión del desarrollo incremental: planificación de tareas, resolución de errores, mejoras funcionales e integración de cambios continuos. El proyecto está dirigido a los miembros del equipo, como parte de su formación en Ingeniería del Software, y al profesorado evaluador, para mostrar una aplicación rigurosa de procesos de control de versiones, trabajo colaborativo y documentación organizada en GitHub.
