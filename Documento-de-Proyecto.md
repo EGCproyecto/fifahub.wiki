@@ -391,7 +391,7 @@ A continuación se describen los pasos necesarios para levantar el sistema compl
 
 1. Clonar repo:
    - `git clone https://github.com/EGCproyecto/fifahub`
-   - cd fifahub
+   - `cd fifahub`
 2. Configuración de entorno:
    - `<variables de entorno, ficheros .env, etc.>`
 3. Arranque de dependencias:
@@ -402,7 +402,7 @@ A continuación se describen los pasos necesarios para levantar el sistema compl
 5. Ejecución de tests:
    - `rosemary test`
 6. Verificación:
-   - `<URL / endpoint / pantalla esperada>`
+   - `Acceso a la aplicación desde el navegador en http://localhost:5000. Se puede comprobar la página principal de Fifahub`
 
 ## 6.3 Variantes por miembro
 Todos los miembros usaron el mismo entorno de desarrollo.
