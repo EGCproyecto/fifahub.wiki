@@ -12,7 +12,7 @@
 ### Equipo
 - **<Blanes Bonachera, Urbano>**  — <urbblabon@alum.us.es>
 - **<Reyes Zájara, Daniel>**  — <danreyzaj@alum.us.es>
-- **<Moraga, Germán>**  — <email si aplica>
+- **<Moraga, Germán>**  — <germorfon@alum.us.es>
 - **<García Eslava, Sergio>**  — <sergaresl@alum.us.es>
 - **<Lozano, Javier>**  — <email si aplica>
 - **<Apellido, Iván>**  — <email si aplica>
