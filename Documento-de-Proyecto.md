@@ -31,7 +31,7 @@ Código: https://github.com/EGCproyecto/fifahub
 
 | Miembro del equipo | Horas | Commits | LoC | Test | Issues | Work Item | Dificultad |
 |---|---:|---:|---:|---:|---:|---|:---:|
-| <Blanes Bonachera, Urbano> | <-> | <22> | <-> | <-> | <-> | <WI-92)> | </M/> |
+| <Blanes Bonachera, Urbano> | <Muchas> | <46+5> | <-> | <-> | <12> | <WI-92)> | </M/> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
@@ -83,21 +83,76 @@ Incluye enlaces directos a evidencias:
 
 
 
-# 3. Resumen ejecutivo (≈ 800 palabras)
+3. Resumen ejecutivo
+3.1 Objetivo
 
-## 3.1 Objetivo
-<Explica el objetivo del proyecto en 5–8 líneas: qué problema resuelve y para quién.>
+El proyecto FIFAHUB tiene como objetivo aplicar de forma práctica los conceptos fundamentales de Evolución y Gestión de la Configuración (EGC) sobre un sistema software real, tomando como base el repositorio original UVLHub y adaptándolo al contexto de datos del videojuego FIFA. El propósito principal es aprender y demostrar, a través de evidencia real de trabajo (issues, commits, métricas y despliegues), la correcta gestión del desarrollo incremental: planificación de tareas, resolución de errores, mejoras funcionales e integración de cambios continuos. El proyecto está dirigido a los miembros del equipo, como parte de su formación en Ingeniería del Software, y al profesorado evaluador, para mostrar una aplicación rigurosa de procesos de control de versiones, trabajo colaborativo y documentación organizada en GitHub.
 
-## 3.2 Alcance y entregables
-<Qué se ha entregado: funcionalidades, documentación, tests, CI/CD, despliegue, etc.>
+FIFAHUB resuelve el problema de gestionar la evolución de un sistema basado en datos de FIFA, garantizando que los cambios se realizan de forma controlada y trazable, con atención a la calidad del código y la coherencia del histórico de desarrollo.
 
-## 3.3 Resultados y métricas clave
-<Resume los indicadores más relevantes (tabla del apartado 1) y qué significan.>
+3.2 Alcance y entregables
 
-## 3.4 Riesgos y decisiones clave
-<Qué decisiones técnicas/organizativas fueron determinantes y por qué.>
+El alcance del proyecto abarca desde la configuración inicial del entorno de desarrollo hasta la entrega de un sistema funcional corregido y mejorado en relación con aspectos clave detectados durante el trabajo colaborativo. Se ha trabajado sobre el repositorio EGCproyecto/fifahub, que actúa como un fork del proyecto original, con un historial de trabajo genuino del equipo aportado mediante issues y resoluciones. 
+[GitHub](https://github.com/EGCproyecto/fifahub/issues?q=is%3Aissue+state%3Aclosed)
 
----
+Los entregables principales del proyecto son:
+
+Repositorio Git con historial propio de trabajo: todos los cambios se han realizado mediante commits gestionados por el equipo, reflejando la evolución del proyecto conforme a las tareas definidas.
+
+Gestión formal de issues cerradas: organización de bugs, tareas y mejoras con tipificación de dificultad y prioridad para apoyar decisiones de planificación. 
+[GitHub](https://github.com/EGCproyecto/fifahub/issues?q=is%3Aissue+state%3Aclosed)
+
+Correcciones funcionales y mejoras técnicas aplicadas: resolución de errores críticos como fallos en display de datasets, problemas en renderización y ajustes de workflows. 
+[GitHub](https://github.com/EGCproyecto/fifahub/issues?q=is%3Aissue+state%3Aclosed)
+
+Configuración de entorno reproducible: se añadieron variables de configuración para correo electrónico en ejemplos de entorno y se renombraron workflows para consistencia en CI. 
+[GitHub](https://github.com/EGCproyecto/fifahub/issues?q=is%3Aissue+state%3Aclosed)
+
+Documentación de procesos: este documento y evidencias enlazadas en la wiki o en carpetas de documentación dentro del repositorio.
+
+Validación de despliegue y entornos: verificación de Docker y Vagrant para asegurar que el sistema se puede levantar de forma reproducible, identificando y corrigiendo incompatibilidades durante el proceso. 
+[GitHub](https://github.com/EGCproyecto/fifahub/issues?q=is%3Aissue+state%3Aclosed)
+
+El proyecto no solo cubre cambios de código, sino también la gestión de configuraciones, planificación y cierre de issues conforme a las buenas prácticas del desarrollo colaborativo moderno.
+
+3.3 Resultados y métricas clave
+
+El trabajo realizado se apoya en un conjunto de indicadores que permiten evaluar la contribución y la eficiencia del equipo, reflejados en la tabla de indicadores del apartado correspondiente. Estos indicadores se interpretan cualitativamente como evidencias del dominio de procesos de EGC:
+
+Commits y contribuciones trazables: todos los cambios vienen acompañados de issues que justifican el trabajo realizado, facilitando el análisis histórico de cada aporte. 
+[GitHub](https://github.com/EGCproyecto/fifahub/issues?q=is%3Aissue+state%3Aclosed)
+
+Resolución de bugs y mejoras: se han cerrado múltiples issues de bug relacionados con la visualización y carga de datos, lo cual demuestra atención a la calidad funcional del proyecto. 
+[GitHub](https://github.com/EGCproyecto/fifahub/issues?q=is%3Aissue+state%3Aclosed)
+
+Tareas organizadas por prioridad y dificultad: la tipificación (low, medium, high) de issues y tareas completadas muestra un entendimiento claro del esfuerzo requerido y la planificación adecuada de los mismos. 
+[GitHub](https://github.com/EGCproyecto/fifahub/issues?q=is%3Aissue+state%3Aclosed)
+
+Configuración y consistencia de workflows: tareas como renombrar archivos de workflows o verificar entornos indican un enfoque en la estabilidad del pipeline de construcción y despliegue. 
+[GitHub](https://github.com/EGCproyecto/fifahub/issues?q=is%3Aissue+state%3Aclosed)
+
+Estos resultados no sólo reflejan trabajo realizado, sino también la aplicación de metodologías que permiten evaluar objetivamente el progreso del proyecto, tal como se exige en la asignatura.
+
+3.4 Riesgos y decisiones clave
+
+Durante el desarrollo de FIFAHUB se identificaron y mitigaron una serie de riesgos tanto técnicos como organizativos:
+
+Riesgo 1: Complejidad en configuración de entornos
+La combinación de Docker, Vagrant y dependencias varias presentaba riesgo de inconsistencias de despliegue. La decisión de crear y verificar workflows reproducibles para Docker/Vagrant mitigó este riesgo y estableció un entorno fiable para todo el equipo. 
+[GitHub](https://github.com/EGCproyecto/fifahub/issues?q=is%3Aissue+state%3Aclosed)
+
+Riesgo 2: Errores funcionales en módulos esenciales
+La presencia de bugs como la falta de visualización de datasets o errores de renderizado representaban un riesgo para la funcionalidad básica de FIFAHUB. El equipo priorizó la resolución de estas issues para garantizar una base funcional estable antes de abordar mejoras de menor impacto. 
+[GitHub](https://github.com/EGCproyecto/fifahub/issues?q=is%3Aissue+state%3Aclosed)
+
+Riesgo 3: Gestión de configuración inconsistente
+Sin una política clara de gestión de configuración, se podría haber perdido trazabilidad. Se decidió organizar issues con etiquetas de prioridad y dificultad y vincular cada cambio a un work item específico, reforzando la visibilidad de la evolución del sistema. 
+[GitHub](https://github.com/EGCproyecto/fifahub/issues?q=is%3Aissue+state%3Aclosed)
+
+Decisiones organizativas clave incluyeron la estructuración de tareas anticipadas (planned tasks) y la identificación explícita de tareas no planificadas (unplanned tasks) que surgieron durante la ejecución. Esta práctica facilitó la adaptación a cambios imprevistos sin comprometer la coherencia del repositorio ni la planificación general. 
+[GitHub](https://github.com/EGCproyecto/fifahub/issues?q=is%3Aissue+state%3Aclosed)
+
+En conjunto, estas decisiones permitieron no sólo cumplir con los objetivos técnicos, sino también mostrar de forma clara y verificable que el proceso de desarrollo siguió prácticas aceptadas de ingeniería de softwa
 
 # 4. Descripción del sistema (≈ 1.500 palabras)
 
