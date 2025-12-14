@@ -2,28 +2,38 @@
 
 ## Portada
 
-**Proyecto:** `<POLÍTICA-DE-NOMBRES>` (p. ej., `EGC-UVLHub-fifa-hub`)  
-**Curso académico:** `<AAAA-AAAA>`  
-**Grupo:** `<1|2|3> <mañana|tarde>`  
-**Repositorio:** `<enlace-al-repo>`  
-**Wiki:** `<enlace-a-la-wiki>`  
-**Fecha de última edición:** `<YYYY-MM-DD>`
+**Proyecto:** `<FIFAHUB>`  
+**Curso académico:** `<2025-2026>`  
+**Grupo:** `<2> <tarde>`  
+**Repositorio:** `<https://github.com/EGCproyecto/fifahub>`  
+**Wiki:** `https://github.com/EGCproyecto/fifahub/wiki/`  
+**Fecha de última edición:** `<15-12-2025>`
 
 ### Equipo
-- **<Apellidos, Nombre>** — <rol si aplica> — <email si aplica>
-- **<Apellidos, Nombre>** — <rol si aplica> — <email si aplica>
-- **<Apellidos, Nombre>** — <rol si aplica> — <email si aplica>
+- **<Blanes Boncahera, Urbano>**  — <urbblabon@alum.us.es>
+- **<Reyes Zájara, Daniel>**  — <email si aplica>
+- **<Moraga, Germán>**  — <email si aplica>
+- **<García, Sergio>**  — <email si aplica>
+- **<Lozano, Javier>**  — <email si aplica>
+- **<Apellido, Iván>**  — <email si aplica>
+
+
 
 ---
 
 # 1. Indicadores del proyecto
 
-> Este apartado debe incluir **enlaces a evidencias** (issues/PRs/commits, capturas, gráficos, ficheros) para poder analizar rápidamente los indicadores.
+Issues: https://github.com/EGCproyecto/fifahub/issues
+Actions: https://github.com/EGCproyecto/fifahub/actions
+Código: https://github.com/EGCproyecto/fifahub
 
 ## 1.1 Tabla de indicadores (equipo y total)
 
 | Miembro del equipo | Horas | Commits | LoC | Test | Issues | Work Item | Dificultad |
 |---|---:|---:|---:|---:|---:|---|:---:|
+| <Blanes Bonachera, Urbano> | <-> | <22> | <-> | <-> | <-> | <WI-92)> | </M/> |
+| <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
+| <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
@@ -71,15 +81,7 @@ Incluye enlaces directos a evidencias:
 
 ---
 
-# 2. Integración con otros equipos
 
-Indicar equipos con los que se ha integrado, motivo y **dónde** ocurrió la integración (PR, issue, reunión, endpoint, contrato, dataset, etc.).
-
-- **<Nombre-del-equipo>**: <breve descripción> — Evidencia: <enlace>
-- **<Nombre-del-equipo>**: <breve descripción> — Evidencia: <enlace>
-- **<Nombre-del-equipo>**: <breve descripción> — Evidencia: <enlace>
-
----
 
 # 3. Resumen ejecutivo (≈ 800 palabras)
 
