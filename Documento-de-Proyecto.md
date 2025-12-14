@@ -145,27 +145,177 @@ En conjunto, estas decisiones permitieron no sólo cumplir con los objetivos té
 # 4. Descripción del sistema (≈ 1.500 palabras)
 
 ## 4.1 Visión funcional
-- Usuarios y roles: <...>
-- Casos de uso principales: <...>
-- Flujos relevantes: <...>
 
-## 4.2 Arquitectura (visión técnica)
-- Componentes principales: <backend/frontend/db/servicios>
-- Integraciones externas (si aplica): <...>
-- Comunicación entre componentes: <...>
+### Usuarios y roles
 
-## 4.3 Modelo de datos (si aplica)
-- Entidades principales: <...>
-- Relaciones: <...>
+FIFAHUB es una plataforma web colaborativa orientada a la **gestión, publicación y exploración de datasets**, desarrollada como una evolución funcional del proyecto base UVLHub y adaptada al dominio de datos del videojuego FIFA. El sistema está diseñado para soportar distintos tipos de usuarios, cada uno con responsabilidades y permisos claramente diferenciados:
 
-## 4.4 Cambios desarrollados explícitamente para el proyecto
-> Enumeración explícita y verificable.
+- **Usuario no autenticado**: puede acceder a información pública limitada, pero no puede interactuar con funcionalidades que impliquen modificación de datos ni acceder a secciones avanzadas.
+- **Usuario autenticado**: constituye el perfil principal del sistema. Puede explorar el catálogo completo de datasets, realizar búsquedas, acceder al detalle de datasets publicados por otros usuarios y navegar por páginas de autor y comunidad.
+- **Propietario de datasets**: usuario autenticado que, además, puede crear, editar y eliminar sus propios datasets, así como asociarlos a autores y comunidades.
+- **Usuario con seguridad reforzada**: el sistema soporta mecanismos avanzados de autenticación, incluyendo **Two Factor Authentication (2FA)**, proporcionando un nivel adicional de protección de la cuenta.
 
-1. **<Cambio 1>** — Evidencia: <PR/issue/commit>
-2. **<Cambio 2>** — Evidencia: <PR/issue/commit>
-3. **<Cambio 3>** — Evidencia: <PR/issue/commit>
+La correcta definición de estos roles ha sido clave para garantizar un equilibrio entre **colaboración**, **seguridad** y **control de acceso**, uno de los objetivos centrales del proyecto.
 
 ---
+
+### Casos de uso principales
+
+A partir del análisis del repositorio y del conjunto completo de Work Items e issues cerradas, se identifican los siguientes casos de uso fundamentales:
+
+1. **Creación y gestión de datasets**  
+   Los usuarios propietarios pueden crear datasets, definir sus metadatos, asociarlos a autores y comunidades y gestionar su ciclo de vida completo. Este flujo se ha ampliado para soportar distintos tipos de datasets, incluyendo **datasets tabulares (CSV)**, como parte de la evolución hacia un *DatatypeHub*.
+
+2. **Exploración y búsqueda avanzada**  
+   La sección *Explore* permite a los usuarios descubrir datasets mediante listados y búsquedas. Se han corregido y ampliado estas funcionalidades para garantizar que todos los datasets relevantes aparezcan correctamente, independientemente de su tipo, y que puedan ser localizados de forma eficiente.
+
+3. **Visualización de datasets y navegación contextual**  
+   Los usuarios autenticados pueden acceder al detalle de datasets publicados por otros usuarios, navegar hacia perfiles de autor o comunidad y descubrir contenido relacionado.
+
+4. **Descubrimiento basado en popularidad y tendencias**  
+   El sistema incluye funcionalidades avanzadas como **Trending Datasets**, basadas en métricas de uso, que permiten destacar datasets relevantes y mejorar la experiencia de descubrimiento.
+
+5. **Recomendaciones automáticas de contenido**  
+   FIFAHUB incorpora un sistema de **recomendación automática de datasets**, que sugiere contenido relacionado al usuario en función de criterios definidos por el sistema.
+
+6. **Interacción social**  
+   Los usuarios pueden **seguir a otros usuarios y comunidades**, recibiendo actualizaciones y notificaciones cuando se producen cambios relevantes.
+
+7. **Gestión del perfil de usuario**  
+   Cada usuario dispone de un perfil propio desde el que puede consultar información personal y los datasets asociados a su cuenta.
+
+8. **Seguridad y control de acceso**  
+   El sistema refuerza la seguridad mediante autenticación de dos factores, pruebas de seguridad y endurecimiento de flujos sensibles.
+
+---
+
+### Flujos relevantes
+
+Un flujo representativo del sistema es el siguiente:
+
+1. Un usuario se registra y accede al sistema (con o sin 2FA).
+2. El usuario crea un nuevo dataset, selecciona su tipo (por ejemplo, tabular), añade metadatos y lo publica.
+3. El dataset pasa a estar disponible en:
+   - Explore  
+   - Resultados de búsqueda  
+   - Secciones agregadas (*Latest*, *Trending*)
+4. Otros usuarios pueden:
+   - Visualizar el dataset  
+   - Recibirlo como recomendación  
+   - Seguir al autor o comunidad asociada
+5. El sistema registra métricas de uso como descargas, que influyen en estadísticas y tendencias.
+
+Este flujo refleja una experiencia completa que integra creación, exploración, recomendación y análisis del uso del sistema.
+
+---
+
+## 4.2 Arquitectura (visión técnica)
+
+### Componentes principales
+
+FIFAHUB se basa en una **arquitectura web monolítica**, organizada en componentes claramente definidos:
+
+- **Backend**  
+  Implementado en **Python**, contiene la lógica de negocio, la gestión de usuarios y permisos, los controladores, servicios y endpoints API. Incluye módulos específicos para recomendaciones, métricas, seguidores y seguridad.
+
+- **Frontend**  
+  Basado en plantillas HTML y recursos estáticos (CSS y JavaScript), integrados con el backend. Incluye vistas para exploración, detalle de dataset, perfiles de usuario, trending, recomendaciones y estadísticas.
+
+- **Base de datos**  
+  Utiliza **MariaDB** como sistema de persistencia, almacenando usuarios, datasets, relaciones sociales, métricas de descargas y datos auxiliares.
+
+- **Sistema de migraciones**  
+  Gestionado mediante **Alembic**, permite evolucionar el esquema de base de datos de forma controlada, garantizando consistencia entre entornos.
+
+- **Infraestructura de despliegue**  
+  - **Docker y Docker Compose** para ejecución reproducible del sistema.  
+  - **Vagrant** como alternativa de entorno de desarrollo.  
+  - Variables de entorno centralizadas para la configuración.
+
+- **Herramientas auxiliares**  
+  Incluyen módulos como **fakenodo**, scripts de seed y utilidades para pruebas y simulación de servicios externos.
+
+---
+
+### Integraciones externas
+
+El sistema mantiene compatibilidad conceptual con el ecosistema UVLHub, incluyendo mecanismos para integrarse con servicios de publicación externos. En el contexto del proyecto, se desarrolló **fakenodo**, un servicio ficticio que simula Zenodo, permitiendo pruebas y validaciones sin depender de servicios reales.
+
+---
+
+### Comunicación entre componentes
+
+- El **frontend** se comunica con el **backend** mediante peticiones HTTP.
+- El **backend** accede a la **base de datos** mediante conexiones SQL.
+- Las **migraciones** se ejecutan como parte del ciclo de despliegue.
+- Los servicios comparten configuración a través de variables de entorno.
+
+Este modelo garantiza una comunicación clara y una separación efectiva de responsabilidades.
+
+---
+
+## 4.3 Modelo de datos
+
+### Entidades principales
+
+- **User**: usuario del sistema, con perfil, credenciales y configuración de seguridad (incluyendo 2FA).
+- **Dataset**: entidad central que representa un conjunto de datos (incluidos datasets tabulares).
+- **Author**: entidad de autoría asociada a datasets.
+- **Community**: agrupación temática o social de datasets.
+- **Follow**: relación que permite seguir usuarios y comunidades.
+- **DownloadCounter**: entidad que registra el número de descargas por dataset.
+- **Recommendation**: entidades auxiliares que soportan el sistema de recomendación automática.
+
+---
+
+### Relaciones
+
+- Un usuario puede ser propietario de múltiples datasets.
+- Un dataset puede estar asociado a uno o varios autores.
+- Un dataset puede pertenecer a una o varias comunidades.
+- Los usuarios pueden seguir a otros usuarios y comunidades.
+- Cada dataset puede tener múltiples registros de métricas (descargas, recomendaciones).
+
+La evolución de este modelo se ha gestionado mediante migraciones controladas.
+
+---
+
+## 4.4 Cambios desarrollados explícitamente para el proyecto
+
+Los cambios realizados durante el proyecto se estructuran en los siguientes **Work Items principales**, cada uno con resultados observables en el sistema:
+
+### WI 105 — Download Counter
+Implementación de contadores de descargas por dataset, utilizados como base para métricas y funcionalidades posteriores como trending.  
+**Resultado observable:** visualización y registro de descargas por dataset.
+
+### WI 100 — Trending Datasets
+Desarrollo completo del sistema de datasets en tendencia, incluyendo lógica, API, optimización de base de datos, integración en UI y tests.  
+**Resultado observable:** sección de *Trending Datasets* visible para los usuarios.
+
+### WI 89 — Seguridad y 2FA
+Endurecimiento de la seguridad del sistema mediante autenticación en dos factores, pruebas de seguridad y documentación asociada.  
+**Resultado observable:** cuentas con 2FA y flujos de autenticación reforzados.
+
+### WI 69 — Perfil de usuario
+Implementación de perfiles de usuario y endpoints asociados para listar datasets por usuario.  
+**Resultado observable:** páginas de perfil con información y datasets del usuario.
+
+### WI 98 — Recomendaciones automáticas de datasets
+Sistema completo de recomendación: servicio dedicado, algoritmo de scoring, integración en controladores, UI, tests y documentación.  
+**Resultado observable:** bloques de “datasets relacionados” y recomendaciones automáticas.
+
+### WI 92 — Following users and communities
+Funcionalidad social para seguir usuarios y comunidades, incluyendo modelos, backend, frontend y notificaciones por email.  
+**Resultado observable:** botones de follow/unfollow y actualización de contenido seguido.
+
+### WI-fakenodo — Simulación de Zenodo
+Creación de un servicio ficticio para simular un repositorio externo, con documentación y pruebas de carga.  
+**Resultado observable:** integración funcional sin dependencia de servicios reales.
+
+### WI-newdataset — DatatypeHub (Tabular / CSV)
+Evolución del sistema hacia un *DatatypeHub* con soporte para datasets tabulares, orientado al dominio FIFA.  
+**Resultado observable:** soporte completo para datasets CSV y su correcta visualización y exploración.
+
 
 # 5. Visión global del proceso de desarrollo (≈ 1.500 palabras)
 
