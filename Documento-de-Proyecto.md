@@ -15,7 +15,7 @@
 - **<Moraga, Germán>**  — <germorfon@alum.us.es>
 - **<García Eslava, Sergio>**  — <sergaresl@alum.us.es>
 - **<Lozano, Javier>**  — <email si aplica>
-- **<Apellido, Iván>**  — <email si aplica>
+- **<Frutos, Iván>**  — <ivafrurai@alum.us.es>
 
 
 
@@ -34,7 +34,7 @@ Código: https://github.com/EGCproyecto/fifahub
 | Blanes Bonachera, Urbano | Muchas | 46+5 | <-> | <-> | 12 | WI-92/ WI-Datasets | M/H |
 | Reyes Zájara, Daniel | Muchas | 32 | <-> | 41 | 16 | WI-89/WI-fakenodo | H/M |
 | García Eslava, Sergio | Muchas | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
-| <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
+| <Frutos Raigon, Iván> | Muchas | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | **TOTAL** | **<tHH>** | **<tXX>** | **<tYY>** | **<tZZ>** | **<tII>** | **—** | **H(<X>)/M(<Y>)/L(<Z>)** |
