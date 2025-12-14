@@ -350,30 +350,62 @@ Evolución del sistema hacia un *DatatypeHub* con soporte para datasets tabulare
 # 6. Entorno de desarrollo (≈ 800 palabras)
 
 ## 6.1 Requisitos
-- SO: <...>
-- Runtime: <Python/Node/Java/...> versión <...>
-- DB: <...> versión <...>
-- Herramientas: <docker/docker-compose/...>
 
-## 6.2 Instalación y puesta en marcha (paso a paso)
-> Debe permitir levantar el sistema completo.
+El proyecto **FIFAHUB** se ha desarrollado utilizando un entorno de trabajo homogéneo y reproducible, con el objetivo de minimizar problemas de configuración entre los miembros del equipo y garantizar la consistencia entre los distintos entornos de desarrollo.
+
+Los requisitos mínimos para trabajar con el proyecto son los siguientes:
+
+- **Sistema Operativo**:
+  - Linux (recomendado: Ubuntu 22.04 LTS)
+  - El proyecto puede ejecutarse también en otros sistemas operativos siempre que se disponga de Docker y Docker Compose.
+
+- **Lenguaje y runtime**:
+  - Python **3.12**
+
+- **Base de datos**:
+  - **MariaDB**, utilizada como sistema de persistencia principal.
+
+- **Herramientas de virtualización y contenedores**:
+  - **Docker**
+  - **Docker Compose**
+
+- **Control de versiones**:
+  - **Git**, con repositorio alojado en GitHub.
+
+- **Entorno de desarrollo**:
+  - **Visual Studio Code (VSCode)**, recomendado como IDE común para todo el equipo.
+
+- **Otras herramientas relevantes**:
+  - `pytest` y `pytest-cov` para pruebas automáticas
+  - `rosemary` para ejecución de suites de test
+  - `flake8` y `ESLint` para análisis estático
+  - `pip-audit` para análisis de dependencias
+  - `gitleaks` para detección de secretos
+
+Este conjunto de herramientas permite trabajar de forma consistente tanto en desarrollo local como en los entornos de integración continua y despliegue.
+
+---
+
+## 6.2 Instalación y puesta en marcha
+A continuación se describen los pasos necesarios para levantar el sistema completo de forma local, garantizando una ejecución reproducible del proyecto.
 
 1. Clonar repo:
-   - `git clone <repo>`
+   - `git clone https://github.com/EGCproyecto/fifahub`
+   - cd fifahub
 2. Configuración de entorno:
    - `<variables de entorno, ficheros .env, etc.>`
 3. Arranque de dependencias:
-   - `<docker compose up -d>`
+   - `docker compose up -d`
 4. Arranque del sistema:
-   - `<comando>`
+   - `source venv/bin/activate`
+   - `flask run --host=0.0.0.0 --reload --debug`
 5. Ejecución de tests:
-   - `<comando>`
+   - `rosemary test`
 6. Verificación:
    - `<URL / endpoint / pantalla esperada>`
 
-## 6.3 Variantes por miembro (si aplican)
-- <Miembro> usó <entorno> por <motivo>.
-- <Miembro> usó <entorno> por <motivo>.
+## 6.3 Variantes por miembro
+Todos los miembros usaron el mismo entorno de desarrollo.
 
 ---
 
