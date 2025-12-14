@@ -31,13 +31,13 @@ Código: https://github.com/EGCproyecto/fifahub
 
 | Miembro del equipo | Horas | Commits | LoC | Test | Issues | Work Item | Dificultad |
 |---|---:|---:|---:|---:|---:|---|:---:|
-| Blanes Bonachera, Urbano | Muchas | 46+5 | <-> | <-> | 12 | WI-92/ WI-Datasets | M/H |
-| Reyes Zájara, Daniel | Muchas | 32 | <-> | 41 | 16 | WI-89/WI-fakenodo | H/M |
-| García Eslava, Sergio | Muchas | 69 | <YY> | <ZZ> | 21 | <WI principal (enlace)> | <H/M/L> |
-| <Frutos Raigon, Iván> | Muchas | 20 | <YY> | 17 | 12 | WI-98/Recommendation Service WI 69 — Perfil de usuario| H/L |
-| <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
-| <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
-| **TOTAL** | **<tHH>** | **<tXX>** | **<tYY>** | **<tZZ>** | **<tII>** | **—** | **H(<X>)/M(<Y>)/L(<Z>)** |
+| Blanes Bonachera, Urbano | Muchas | 46+5 | 670 | <-> | 12 | WI-92/ WI-Datasets | M/H |
+| Reyes Zájara, Daniel | Muchas | 32 | 262 | 41 | 16 | WI-89/WI-fakenodo | H/M |
+| García Eslava, Sergio | Muchas | 69 | 14,923 | <ZZ> | 21 | <WI principal (enlace)> | <H/M/L> |
+| <Frutos Raigon, Iván> | Muchas | 20 | 300 | 17 | 12 | WI-98/Recommendation Service WI 69 — Perfil de usuario| H/L |
+| <Apellidos, Javier> | <HH> | <XX> | <262> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
+| <Apellidos, Germán> | <HH> | <XX> | <294> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
+| **TOTAL** | **<tHH>** | **<tXX>** | **<16,446>** | **<tZZ>** | **<tII>** | **—** | **H(<X>)/M(<Y>)/L(<Z>)** |
 
 ### Criterios de conteo (obligatorio)
 - **Horas:** número de horas empleadas en el proyecto por cada miembro.
