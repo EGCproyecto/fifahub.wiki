@@ -34,7 +34,7 @@ Código: https://github.com/EGCproyecto/fifahub
 | Blanes Bonachera, Urbano | Muchas | 46+5 | <-> | <-> | 12 | WI-92/ WI-Datasets | M/H |
 | Reyes Zájara, Daniel | Muchas | 32 | <-> | 41 | 16 | WI-89/WI-fakenodo | H/M |
 | García Eslava, Sergio | Muchas | <69> | <YY> | <ZZ> | 21 | <WI principal (enlace)> | <H/M/L> |
-| <Frutos Raigon, Iván> | Muchas | 20 | <YY> | 17 | 12 | WI-98/Recommendation Service WI 69 — Perfil de usuario| H |
+| <Frutos Raigon, Iván> | Muchas | 20 | <YY> | 17 | 12 | WI-98/Recommendation Service WI 69 — Perfil de usuario| H/L |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | <Apellidos, Nombre> | <HH> | <XX> | <YY> | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | **TOTAL** | **<tHH>** | **<tXX>** | **<tYY>** | **<tZZ>** | **<tII>** | **—** | **H(<X>)/M(<Y>)/L(<Z>)** |
