@@ -5,14 +5,14 @@
 
 ## Resumen de Contribuciones
 
-| Miembro    | Commits | LoC Añadidas | LoC Eliminadas | LoC Netas | Archivos |
+| Miembro | Commits | LoC Añadidas | LoC Eliminadas | LoC Netas | Archivos |
 |------------|---------|--------------|----------------|-----------|----------|
-| Sergio     |      69 |       16,561 |          1,638 |    14,923 |      227 |
-| Urbano     |      XX |          992 |            322 |       670 |       35 |
-| Daniel     |      XX |          384 |            122 |       262 |       18 |
-| Iván       |      XX |          326 |             26 |       300 |        9 |
-| Germán     |      XX |          835 |            541 |       294 |       34 |
-| Javier     |      XX |          761 |            499 |       262 |       13 |
+| Sergio     |      69 |        17155 |           1690 |     15465 |      227 |
+| Urbano     |      60 |        15699 |           1127 |     14572 |      225 |
+| Daniel     |      63 |         3267 |            400 |      2867 |       35 |
+| Ivan       |      21 |          800 |             58 |       742 |       12 |
+| German     |      52 |         1931 |           1207 |       724 |       44 |
+| Javier     |      42 |         1280 |            568 |       712 |       18 |
 
 > **Nota:** Estas métricas incluyen solo código fuente productivo (Python, JavaScript, HTML, CSS) excluyendo migraciones, dependencias y entornos virtuales.
 
