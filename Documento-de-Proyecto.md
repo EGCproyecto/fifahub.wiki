@@ -62,8 +62,8 @@ Incluye enlaces directos a evidencias:
 - **Issues (fuente):** <enlace a lista filtrada de issues del repo>
 - **Work Items (fuente):** <enlaces a issues/epics/WI>
 
-> Sugerencia: guarda capturas o exports en `docs/evidencias/` y enlázalos aquí.
-> - Métricas de Contribución del Equipo](Metricas-de-Contribucion)
+Sugerencia: guarda capturas o exports en `docs/evidencias/` y enlázalos aquí.
+- Métricas de Contribución del Equipo](Metricas-de-Contribucion)
 
 
 - Commits por autor:
