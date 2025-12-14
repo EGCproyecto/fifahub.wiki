@@ -63,7 +63,7 @@ Incluye enlaces directos a evidencias:
 - **Work Items (fuente):** <enlaces a issues/epics/WI>
 
 Sugerencia: guarda capturas o exports en `docs/evidencias/` y enlázalos aquí.
-- Métricas de Contribución del Equipo](Metricas-de-Contribucion)
+- [Métricas de Contribución del Equipo](Métricas-de-Contribución-del-Equipo)
 
 
 - Commits por autor:
