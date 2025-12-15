@@ -14,7 +14,7 @@
 - **<Reyes Zájara, Daniel>**  — <danreyzaj@alum.us.es>
 - **<Moraga, Germán>**  — <germorfon@alum.us.es>
 - **<García Eslava, Sergio>**  — <sergaresl@alum.us.es>
-- **<Lozano, Javier>**  — <email si aplica>
+- **<Lozano, Javier>**  — <javlozgom@alum.us.es>
 - **<Frutos, Iván>**  — <ivafrurai@alum.us.es>
 
 
