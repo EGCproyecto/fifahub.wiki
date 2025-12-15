@@ -528,40 +528,126 @@ Todos los miembros usaron el mismo entorno de desarrollo.
 # 7. Ejercicio de propuesta de cambio (guía operativa)
 
 ## 7.1 Cambio propuesto
-**Título:** <cambio concreto>  
-**Objetivo:** <qué se quiere conseguir>  
-**Criterios de aceptación:**  
-- [ ] <CA1>
-- [ ] <CA2>
-- [ ] <CA3>
+
+**Título:** Mejora de la sección Explore mediante filtros avanzados de datasets
+
+**Objetivo:**  
+Ampliar la funcionalidad de la sección *Explore* incorporando nuevos filtros basados en métricas ya existentes en el sistema (por ejemplo, número de descargas o pertenencia a *Trending Datasets*), con el fin de facilitar a los usuarios la localización de datasets relevantes y mejorar la experiencia de exploración.
+
+**Criterios de aceptación:**
+- [ ] El usuario puede filtrar datasets por un número mínimo de descargas.
+- [ ] El usuario puede mostrar únicamente datasets marcados como *trending*.
+- [ ] Los filtros son compatibles con la búsqueda existente en *Explore*.
+- [ ] El rendimiento del sistema no se ve afectado negativamente.
+- [ ] No se rompe ninguna funcionalidad existente relacionada con la exploración o visualización de datasets.
+
+---
 
 ## 7.2 Pasos detallados (incluyendo comandos y herramientas)
 
-1. Crear issue:
-   - Crear issue: `<enlace o plantilla>`
-2. Crear rama desde trunk/main:
-   - `git checkout main`
-   - `git pull`
-   - `git checkout -b feat/<id-cambio>-<slug>`
-3. Implementación:
-   - Archivos a tocar: `<lista>`
-4. Tests locales:
-   - `<comando>`
-5. Formato/lint (si aplica):
-   - `<comando>`
-6. Commit (conventional commits si aplica):
-   - `git commit -m "feat(<scope>): <mensaje>"`
-7. Push y PR:
-   - `git push -u origin feat/<...>`
-   - Crear PR: `<enlace>`
-8. Revisión y resolución de comentarios:
-   - `<pasos>`
-9. Merge y verificación post-merge:
-   - `<pasos>`
-10. Cierre de issue y documentación:
-   - `<pasos>`
+### Crear issue
+
+Se crea una issue en el repositorio describiendo el cambio propuesto, incluyendo objetivo, alcance y criterios de aceptación.
+
+**Crear issue:**  
+`Issue: Add advanced filters to Explore section`
+
+La issue debe contener:
+- Descripción del problema o mejora.
+- Objetivo del cambio.
+- Criterios de aceptación.
+- Impacto esperado (backend / frontend).
 
 ---
+
+### Crear rama desde trunk/main
+
+Aunque el proyecto permite el merge directo, el desarrollo puede realizarse inicialmente en una rama local para aislar el cambio.
+
+
+_git checkout main_
+_git pull_
+_git checkout -b feat/filters-explore_
+
+## Implementación
+
+Se implementa el cambio respetando la arquitectura existente del sistema.
+
+### Archivos a tocar (ejemplo)
+
+#### Backend
+- Controlador de la vista *Explore*.
+- Servicio o repositorio de consulta de datasets.
+
+#### Frontend
+- Plantilla HTML de *Explore*.
+- Controles de formulario para los filtros.
+
+#### Base de datos
+- No se requieren cambios estructurales; se reutilizan métricas existentes.
+
+---
+
+## Tests locales
+
+Ejecutar los tests disponibles en el proyecto y realizar verificación manual.
+
+
+_pytest_
+
+Además, se comprueba manualmente:
+
+- Aplicación correcta de los filtros.
+- Compatibilidad con la búsqueda existente.
+- Correcta visualización de resultados.
+
+### Formato / lint (si aplica)
+
+Si el proyecto dispone de herramientas de formato o análisis estático, se ejecutan antes de integrar el cambio.
+
+- `flake8`
+
+Si no existe linter configurado, se realiza revisión manual de estilo y consistencia.
+
+### Commit (conventional commits si aplica)
+
+Añadir los cambios y realizar un commit descriptivo y trazable.
+
+
+git add .
+git commit -m "feat(explore): add advanced dataset filters"
+
+### Integración (merge directo)
+
+Siguiendo las normas del proyecto, el cambio se integra directamente en la rama principal, sin Pull Requests.
+
+_git checkout main_
+_git merge feat/filters-explore_
+_git push_
+
+### Verificación post-merge
+
+Tras la integración:
+
+- Comprobar la ejecución de los workflows de GitHub Actions (si están configurados).
+- Levantar el sistema en local mediante Docker y verificar el correcto funcionamiento de Explore.
+- Confirmar que no aparecen errores nuevos en los logs.
+
+### Cierre de issue y documentación
+
+Una vez validado el cambio:
+
+- Cerrar la issue asociada indicando que los criterios de aceptación se han cumplido.
+- Añadir referencias a los commits relevantes.
+- Actualizar la documentación del proyecto (Wiki o Markdown) si procede.
+
+### Resultado esperado
+
+La sección **Explore** ofrece nuevos filtros que permiten a los usuarios localizar datasets relevantes de forma más eficiente, manteniendo la estabilidad del sistema y la trazabilidad completa del cambio (issue → commits → verificación).
+
+
+
+
 
 # 8. Conclusiones y trabajo futuro
 
