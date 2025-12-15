@@ -462,7 +462,7 @@ Se define un diseño de alto nivel:
 ### Implementación en local
 
 El cambio se implementa directamente en local sobre la rama principal:
-```bash
+
 git checkout trunk
 git pull origin trunk
 # desarrollo del cambio
