@@ -53,29 +53,9 @@ Código: https://github.com/EGCproyecto/fifahub
 
 ## 1.2 Evidencias de los indicadores
 
-Incluye enlaces directos a evidencias:
-
-- **Horas (fuente):** <enlace a hoja/registro o documento interno si procede>
-- **Commits (fuente):** <enlace a “Insights → Contributors” o búsqueda de commits>
-- **LoC (fuente):** <enlace a reporte cloc / diff / script>
-- **Test (fuente):** <enlace a carpeta de tests / salida CI / reporte>
-- **Issues (fuente):** <enlace a lista filtrada de issues del repo>
-- **Work Items (fuente):** <enlaces a issues/epics/WI>
-
-Sugerencia: guarda capturas o exports en `docs/evidencias/` y enlázalos aquí.
 - [Métricas de Contribución del Equipo](Métricas-de-Contribución-del-Equipo)
 
 
-- Commits por autor:
-  - `git shortlog -s -n`
-- Listado de commits (filtrar por rango/fecha si aplica):
-  - `git log --oneline --decorate`
-- LoC (si usáis cloc):
-  - `cloc . --exclude-dir=node_modules,dist,build,.venv --by-file`
-- Tests (según stack):
-  - `pytest -q` / `mvn test` / `npm test` / etc.
-
----
 
 
 
