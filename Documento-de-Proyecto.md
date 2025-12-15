@@ -652,13 +652,30 @@ La sección **Explore** ofrece nuevos filtros que permiten a los usuarios locali
 # 8. Conclusiones y trabajo futuro
 
 ## 8.1 Conclusiones
-- <Conclusión 1>
-- <Conclusión 2>
-- <Conclusión 3>
+
+**Conclusión 1**  
+El proyecto FIFAHUB ha permitido aplicar de forma práctica los principios de **Evolución y Gestión de la Configuración** sobre un sistema real y no trivial, evidenciando la importancia de la trazabilidad entre requisitos, issues, commits y resultados observables en el sistema.
+
+**Conclusión 2**  
+La organización del trabajo mediante **Work Items** y su descomposición en issues ha facilitado una planificación clara y una ejecución incremental, permitiendo gestionar tanto funcionalidades complejas (recomendaciones, trending, interacción social) como tareas no planificadas sin perder control del proyecto.
+
+**Conclusión 3**  
+El uso disciplinado de control de versiones, integración continua, entornos reproducibles (Docker) y verificación sistemática ha garantizado la estabilidad del sistema incluso trabajando con **merge directo** sobre la rama principal, reforzando la responsabilidad individual en el proceso de desarrollo.
+
+---
 
 ## 8.2 Trabajo futuro (curso siguiente)
-> Mejoras no implementadas pero relevantes.
 
-1. <Mejora 1> — Impacto: <alto/medio/bajo> — Esfuerzo: <alto/medio/bajo>
-2. <Mejora 2> — Impacto: <alto/medio/bajo> — Esfuerzo: <alto/medio/bajo>
-3. <Mejora 3> — Impacto: <alto/medio/bajo> — Esfuerzo: <alto/medio/bajo>
+
+
+- **Sistema de permisos más granular por dataset** — Impacto: **alto** — Esfuerzo: **medio**  
+  Permitir definir niveles de acceso más finos (lectura, edición, colaboración) para distintos usuarios o comunidades sobre un mismo dataset.
+
+- **Panel de analíticas avanzadas** — Impacto: **alto** — Esfuerzo: **alto**  
+  Incorporar dashboards con métricas históricas (descargas, tendencias, uso por comunidad) para autores y administradores.
+
+- **Notificaciones configurables por el usuario** — Impacto: **medio** — Esfuerzo: **medio**  
+  Permitir a los usuarios personalizar qué eventos generan notificaciones (nuevos datasets, actualizaciones, seguidores).
+
+
+
