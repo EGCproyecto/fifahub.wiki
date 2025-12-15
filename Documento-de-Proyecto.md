@@ -459,15 +459,8 @@ Se define un diseño de alto nivel:
 - Integración directa en backend y frontend.
 - Impacto controlado en base de datos mediante migraciones.
 
-### Implementación en local
 
-El cambio se implementa directamente en local sobre la rama principal:
 
-```bash
-git checkout main
-git pull
-# desarrollo del cambio
-```bash
 
 
 # 6. Entorno de desarrollo (≈ 800 palabras)
