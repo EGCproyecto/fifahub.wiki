@@ -463,9 +463,11 @@ Se define un diseño de alto nivel:
 
 El cambio se implementa directamente en local sobre la rama principal:
 
-git checkout trunk
-git pull origin trunk
+```bash
+git checkout main
+git pull
 # desarrollo del cambio
+```bash
 
 
 # 6. Entorno de desarrollo (≈ 800 palabras)
