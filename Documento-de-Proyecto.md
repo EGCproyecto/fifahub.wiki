@@ -354,30 +354,25 @@ Este modelo permitió una planificación flexible, pero suficientemente estructu
 
 ### Gestión del trabajo
 
-La gestión del trabajo se ha realizado íntegramente a través de **GitHub**, utilizando sus mecanismos nativos:
+La gestión del trabajo se realizó exclusivamente a través de **GitHub**, utilizando sus mecanismos básicos:
 
-- **Issues**  
-  Cada tarea, bug o mejora se registró como issue. Las issues se clasificaron en:
-  - Features
-  - Bugs
-  - Tasks
-  - Unplanned tasks  
+- **Issues como eje central del desarrollo**  
+  Cada cambio, corrección o mejora se registró como una issue. Estas issues documentan:
+  - El problema o necesidad detectada.
+  - El contexto técnico.
+  - La solución aplicada.
 
-- **Ramas de desarrollo**  
-  El trabajo se realizó creando ramas específicas para cada cambio relevante, partiendo de la rama principal (`main` o `trunk` según el momento del proyecto). Esto permitió:
-  - Aislar cambios.
-  - Facilitar pruebas locales.
-  - Evitar inestabilidades en la rama principal.
+- **Trabajo directo sobre la rama principal**  
+  Siguiendo las normas del proyecto, los cambios se integraron mediante **merge directo a la rama principal**, sin utilizar Pull Requests. Esto implicó:
+  - Mayor responsabilidad en la verificación previa de los cambios.
+  - Necesidad de validar localmente el correcto funcionamiento antes de cada integración.
+  - Un control cuidadoso de commits para evitar introducir inestabilidades.
 
-- **Pull Requests (PRs)**  
-  Los cambios se integraron mediante PRs, que actúan como punto de control antes de fusionar código. Aunque en un entorno académico no siempre haya múltiples revisores, el uso de PRs permitió:
-  - Revisar el impacto del cambio.
-  - Verificar que el código cumple con el objetivo del issue.
-  - Mantener un histórico claro de decisiones.
+- **Commits trazables y justificados**  
+  Los commits se realizaron con mensajes descriptivos y, en la mayoría de los casos, vinculados explícitamente a una issue concreta, manteniendo una relación clara entre trabajo planificado y código integrado.
 
-- **Trazabilidad completa**  
-  Cada PR y commit está vinculado a una o varias issues, lo que proporciona una trazabilidad directa entre:
-  - Requisito → Issue → Código → Resultado observable.
+- **Gestión de tareas no planificadas**  
+  Durante el desarrollo surgieron tareas no previstas inicialmente (bugs, ajustes de despliegue, mejoras de usabilidad). Estas se registraron igualmente como issues, garantizando que todo el trabajo quedara documentado y evaluable.
 
 ---
 
