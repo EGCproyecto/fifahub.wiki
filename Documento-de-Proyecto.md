@@ -33,7 +33,7 @@ Código: https://github.com/EGCproyecto/fifahub
 |---|---:|---:|---:|---:|---:|---|:---:|
 | Blanes Bonachera, Urbano | Muchas | 46+5 | 14572 | <-> | 12 | WI-92/ WI-Datasets | M/H |
 | Reyes Zájara, Daniel | Muchas | 32 | 2867 | 41 | 16 | WI-89/WI-fakenodo | H/M |
-| García Eslava, Sergio | Muchas | 78 | 15465 | 54 | 21 | <WI principal (enlace)> | <H/M/L> |
+| García Eslava, Sergio | Muchas | 78 | 15465 | 54 | 21 | [WI-newdataset](https://github.com/EGCETSII/uvlhub/issues/104), [WI-Trending](https://github.com/EGCETSII/uvlhub/issues/100) | M |
 | Frutos Raigon, Iván | Muchas | 20 | 742 | 17 | 12 | WI-98/Recommendation Service WI 69 — Perfil de usuario| H/L |
 | Lozano Gómez, Javier | Muchas | 48 |  712  | 6 | 14 | WI-100/WI-105 | M/L |
 | <Moraga Fontán, Germán> | Muchas | 52 |  724  | <ZZ> | 20 | WI-98/WI-fakenodo | H/H |
