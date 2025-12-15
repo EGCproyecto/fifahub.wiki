@@ -39,17 +39,6 @@ Código: https://github.com/EGCproyecto/fifahub
 | <Apellidos, Germán> | <HH> | <XX> |  724  | <ZZ> | <II> | <WI principal (enlace)> | <H/M/L> |
 | **TOTAL** | **<tHH>** | **<tXX>** |   **35082**  | **<tZZ>** | **<tII>** | **—** | **H(<X>)/M(<Y>)/L(<Z>)** |
 
-### Criterios de conteo (obligatorio)
-- **Horas:** número de horas empleadas en el proyecto por cada miembro.
-- **Commits:** contar **solo commits realizados por miembros del equipo** (excluir historial previo del repositorio si existía).
-- **LoC (líneas de código):** contar **solo líneas producidas por el equipo**, excluyendo:
-  - código existente previamente,
-  - dependencias o código de terceros,
-  - código generado automáticamente (si aplica, justificar).
-- **Test:** contar **tests nuevos** implementados por el equipo.
-- **Issues:** contar **issues gestionadas dentro del proyecto** por el equipo.
-- **Work Item:** Work Item principal liderado por el miembro.
-- **Dificultad:** **H/M/L** por miembro; en el total indicar cuántos WI de cada tipo.
 
 ## 1.2 Evidencias de los indicadores
 
