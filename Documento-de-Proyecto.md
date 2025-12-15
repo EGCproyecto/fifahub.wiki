@@ -312,89 +312,93 @@ Evolución del sistema hacia un *DatatypeHub* con soporte para datasets tabulare
 **Resultado observable:** soporte completo para datasets CSV y su correcta visualización y exploración.
 
 
-# 5. Visión global del proceso de desarrollo 
+# 5. Visión global del proceso de desarrollo (≈ 1.500 palabras)
 
 ## 5.1 Proceso seguido
 
 ### Metodología
 
-El desarrollo del proyecto FIFAHUB se ha llevado a cabo siguiendo una **metodología híbrida**, combinando principios de **Scrum** y **Kanban**, adaptados al contexto académico y a la naturaleza evolutiva del sistema base (UVLHub).
+El desarrollo del proyecto **FIFAHUB** se ha realizado siguiendo una **metodología híbrida**, combinando ideas de **Scrum** y **Kanban**, adaptadas a las **condiciones y restricciones establecidas en la asignatura**. En particular, el proceso no ha utilizado *Pull Requests*, ya que estaban explícitamente prohibidas, y todos los cambios se integraron mediante **merge directo sobre la rama principal**.
 
-Por un lado, se han utilizado **Work Items (WIs)** como unidades de trabajo de alto nivel, equivalentes a *épicas* o *features completas* en Scrum. Cada WI representa una funcionalidad o bloque de evolución significativo del sistema (por ejemplo, recomendaciones automáticas, trending datasets, seguridad 2FA o interacción social).
+El trabajo se organizó en torno a **Work Items (WIs)** como unidades de planificación de alto nivel. Cada WI representa una funcionalidad completa o un bloque relevante de evolución del sistema (por ejemplo, recomendaciones automáticas, trending datasets, seguridad, interacción social o soporte para nuevos tipos de datasets). Estos WIs se descompusieron en múltiples **issues**, que se abordaron de forma incremental y continua.
 
-Por otro lado, la ejecución diaria del trabajo se ha gestionado de forma **iterativa y continua**, más cercana a Kanban, mediante la apertura, desarrollo y cierre de issues individuales asociadas a cada WI. Este enfoque ha permitido absorber tanto tareas planificadas como **tareas no planificadas** surgidas durante el desarrollo (bug fixing, ajustes de despliegue, refactorizaciones necesarias).
+Este enfoque permitió mantener una planificación clara a nivel estratégico, mientras que la ejecución diaria del trabajo se realizaba de forma flexible, absorbiendo tanto tareas planificadas como incidencias y mejoras no previstas inicialmente.
 
 ---
 
 ### Planificación
 
-La planificación del proyecto se estructuró en torno a los siguientes elementos:
+La planificación del proyecto se estructuró alrededor de los siguientes elementos:
 
 - **Definición de Work Items principales**, que marcaron los grandes objetivos funcionales del proyecto:
-  - WI 105 — Download Counter  
-  - WI 100 — Trending Datasets  
-  - WI 89 — Seguridad y 2FA  
-  - WI 69 — Perfil de usuario  
-  - WI 98 — Recomendaciones automáticas  
-  - WI 92 — Following users and communities  
-  - WI-fakenodo  
-  - WI-newdataset  
+  - **WI 105** — Download Counter  
+  - **WI 100** — Trending Datasets  
+  - **WI 89** — Seguridad y Two Factor Authentication (2FA)  
+  - **WI 69** — Perfil de usuario  
+  - **WI 98** — Recomendaciones automáticas de datasets  
+  - **WI 92** — Following users and communities  
+  - **WI-fakenodo** — Simulación de Zenodo  
+  - **WI-newdataset** — DatatypeHub (datasets tabulares)
 
-- **Descomposición de cada WI en sub-issues**, que permitieron:
-  - Dividir el trabajo en tareas abordables.
-  - Asignar responsabilidades.
-  - Estimar dificultad (alta, media, baja).
-  - Mantener trazabilidad clara entre objetivo y código.
+- **Descomposición de cada WI en issues más pequeñas**, lo que permitió:
+  - Dividir funcionalidades complejas en tareas manejables.
+  - Clasificar el trabajo por dificultad.
+  - Repartir responsabilidades.
+  - Mantener trazabilidad clara entre planificación e implementación.
 
-- **Uso implícito de milestones conceptuales**, aunque no siempre formales en GitHub, asociados a la finalización de WIs completos y a la estabilización del sistema para entregas parciales.
+- **Iteraciones continuas**, sin sprints formales, en las que las issues se resolvían y cerraban progresivamente conforme se completaban, siguiendo una filosofía cercana a Kanban.
 
-Este modelo permitió una planificación flexible, pero suficientemente estructurada para evaluar esfuerzo, complejidad y progreso.
+Este modelo de planificación permitió avanzar de forma constante sin bloquear el desarrollo por dependencias rígidas o fases cerradas.
 
 ---
 
 ### Gestión del trabajo
 
-La gestión del trabajo se realizó exclusivamente a través de **GitHub**, utilizando sus mecanismos básicos:
+La gestión del trabajo se realizó íntegramente a través de **GitHub**, utilizando sus mecanismos básicos:
 
 - **Issues como eje central del desarrollo**  
-  Cada cambio, corrección o mejora se registró como una issue. Estas issues documentan:
-  - El problema o necesidad detectada.
-  - El contexto técnico.
-  - La solución aplicada.
+  Cada mejora, corrección de error o tarea técnica se registró como una issue. Las issues documentan el problema identificado, el contexto técnico y la solución aplicada.
 
-- **Trabajo directo sobre la rama principal**  
-  Siguiendo las normas del proyecto, los cambios se integraron mediante **merge directo a la rama principal**, sin utilizar Pull Requests. Esto implicó:
-  - Mayor responsabilidad en la verificación previa de los cambios.
-  - Necesidad de validar localmente el correcto funcionamiento antes de cada integración.
-  - Un control cuidadoso de commits para evitar introducir inestabilidades.
+- **Integración mediante merge directo**  
+  Siguiendo las normas del proyecto, **no se utilizaron Pull Requests**. Los cambios se integraron directamente en la rama principal mediante *merge*, lo que implicó una mayor responsabilidad individual sobre:
+  - La verificación previa del cambio.
+  - La estabilidad del sistema tras cada integración.
+  - La calidad de los commits realizados.
 
 - **Commits trazables y justificados**  
-  Los commits se realizaron con mensajes descriptivos y, en la mayoría de los casos, vinculados explícitamente a una issue concreta, manteniendo una relación clara entre trabajo planificado y código integrado.
+  Los commits se realizaron con mensajes descriptivos y, en la mayoría de los casos, vinculados explícitamente a una issue concreta, garantizando la trazabilidad entre trabajo planificado y código integrado.
 
 - **Gestión de tareas no planificadas**  
-  Durante el desarrollo surgieron tareas no previstas inicialmente (bugs, ajustes de despliegue, mejoras de usabilidad). Estas se registraron igualmente como issues, garantizando que todo el trabajo quedara documentado y evaluable.
+  Durante el desarrollo surgieron tareas no previstas inicialmente (bugs, ajustes de despliegue, mejoras de configuración). Estas tareas se registraron igualmente como issues, manteniendo un historial completo y evaluable del trabajo real realizado.
 
 ---
 
 ### Control de calidad
 
-El control de calidad se abordó desde varias perspectivas:
+Dado que no se emplearon Pull Requests como mecanismo de revisión formal, el **control de calidad** se reforzó en otras fases del proceso:
 
-- **Tests**
-  - Se implementaron **tests unitarios** para componentes clave (por ejemplo, lógica de recomendaciones).
-  - Se añadieron **tests de integración y UI**, incluyendo pruebas con Selenium para flujos completos.
-  - Se realizaron pruebas manuales para validar funcionalidades visibles al usuario final.
+- **Verificación local previa a la integración**
+  - Ejecución del sistema en entorno local (Docker o Vagrant).
+  - Pruebas manuales de los flujos afectados.
+  - Validación de que los cambios no rompían funcionalidades existentes.
+
+- **Tests automatizados**
+  - Tests unitarios para componentes críticos (por ejemplo, lógica de recomendaciones).
+  - Tests de integración.
+  - Tests de interfaz (Selenium) en funcionalidades relevantes.
+  - Tests asociados a Work Items complejos como trending datasets o recomendaciones automáticas.
 
 - **Integración continua (CI)**
-  - Se utilizaron **GitHub Actions** para automatizar verificaciones básicas.
-  - Se normalizó el naming y la estructura de los workflows para mejorar su mantenimiento.
-  - La CI actúa como barrera mínima antes de integrar cambios.
+  - Uso de **GitHub Actions** para ejecutar pipelines automáticos tras la integración.
+  - Normalización y mantenimiento de workflows.
+  - Detección temprana de errores tras los merges.
 
-- **Verificación de despliegue**
-  - Se validó el correcto funcionamiento del sistema en entornos Docker y Vagrant.
-  - Se corrigieron errores críticos relacionados con migraciones y dependencias, garantizando que el sistema pueda levantarse de forma reproducible.
+- **Validación de despliegue**
+  - Verificación del correcto despliegue del sistema mediante Docker.
+  - Corrección de errores relacionados con migraciones, dependencias y configuración.
+  - Garantía de que el sistema puede levantarse de forma reproducible.
 
-Este enfoque asegura que la calidad no depende únicamente de pruebas finales, sino que está integrada a lo largo del proceso de desarrollo.
+Este enfoque asegura que la calidad del sistema se mantiene incluso sin revisiones formales basadas en Pull Requests.
 
 ---
 
@@ -402,66 +406,66 @@ Este enfoque asegura que la calidad no depende únicamente de pruebas finales, s
 
 ### Control de versiones
 - **Git** como sistema de control de versiones distribuido.
-- **GitHub** como plataforma central para repositorio, issues, PRs y CI.
+- **GitHub** como plataforma central del repositorio.
 
 ### CI/CD
-- **GitHub Actions** para:
-  - Ejecución de pipelines de verificación.
-  - Automatización de tareas repetitivas.
-  - Validación previa a la integración de cambios.
+- **GitHub Actions** para la ejecución de procesos de integración continua.
+- Workflows personalizados y normalizados para verificación del sistema.
 
 ### Gestión de issues
-- **GitHub Issues** como herramienta principal de planificación y seguimiento.
-- Uso de issues jerárquicas (WI → sub-issues).
-- Clasificación por tipo y dificultad.
+- **GitHub Issues** como herramienta principal de:
+  - Planificación.
+  - Seguimiento del trabajo.
+  - Documentación de problemas y decisiones técnicas.
 
 ### Documentación
-- **GitHub Wiki** y **Markdown** para:
+- **GitHub Wiki** y ficheros **Markdown** para:
   - Documento del proyecto.
-  - Documentación técnica.
-  - Evidencias de métricas y decisiones.
+  - Documentación técnica y funcional.
+  - Evidencias de métricas y trabajo realizado.
 
 ### Otras herramientas
-- **Docker / Docker Compose** para entornos reproducibles.
-- **Vagrant** como alternativa de desarrollo.
+- **Docker y Docker Compose** para entornos reproducibles.
+- **Vagrant** como alternativa de entorno de desarrollo.
 - **MariaDB** como sistema de base de datos.
-- **Alembic** para migraciones.
+- **Alembic** para la gestión de migraciones.
 - **Selenium** para pruebas de interfaz.
-- **Fakenodo** como simulador de servicios externos.
+- **Fakenodo** como simulador de servicios externos (Zenodo).
 
 ---
 
-## 5.3 Ejemplo de cambio propuesto y ciclo end-to-end
+## 5.3 Ejemplo de cambio propuesto y ciclo end-to-end (alto nivel)
 
-A continuación se describe un ejemplo representativo del ciclo completo de desarrollo de un cambio, alineado con el proceso seguido en FIFAHUB.
+A continuación se describe un ejemplo representativo del ciclo completo de desarrollo de un cambio, siguiendo exactamente el proceso aplicado en FIFAHUB.
 
 ### Identificación de la necesidad (issue)
 
-Se detecta la necesidad de mejorar la visibilidad de datasets relevantes para los usuarios. Se abre una issue describiendo el problema y el objetivo, por ejemplo: *“Mostrar datasets en tendencia basados en métricas de uso”*.
+Se detecta una necesidad funcional, por ejemplo: *“Incluir datasets en tendencia basados en métricas de uso”*.  
+Se crea una issue describiendo el problema, el contexto y el objetivo del cambio.
 
 ### Refinamiento y criterios de aceptación
 
 La issue se refina definiendo criterios claros:
-- El sistema debe calcular qué datasets son trending.
-- Debe existir un endpoint que devuelva esos datasets.
+- El sistema debe identificar datasets en tendencia.
+- Debe existir lógica de cálculo y persistencia.
 - La información debe mostrarse en la interfaz.
-- El cambio debe estar cubierto por tests.
+- El sistema debe seguir siendo estable tras el cambio.
 
 ### Diseño técnico (breve)
 
 Se define un diseño de alto nivel:
-- Uso de métricas existentes (descargas).
+- Uso de métricas existentes (contadores de descargas).
 - Algoritmo de cálculo de trending.
-- Endpoint REST.
-- Componente UI para visualización.
+- Integración directa en backend y frontend.
+- Impacto controlado en base de datos mediante migraciones.
 
-### Implementación en rama
+### Implementación en local
 
-Se crea una rama específica:
+El cambio se implementa directamente en local sobre la rama principal:
 ```bash
 git checkout trunk
 git pull origin trunk
-git checkout -b feat/trending-datasets
+# desarrollo del cambio
 
 
 # 6. Entorno de desarrollo (≈ 800 palabras)
