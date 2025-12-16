@@ -525,7 +525,6 @@ Todos los miembros usaron el mismo entorno de desarrollo.
 
 ---
 
-```markdown
 ## 7. Ejercicio de propuesta de cambio
 
 ### 7.1 Cambio propuesto
@@ -548,27 +547,25 @@ A partir de este cambio, cualquier CSV subido al sistema deberá incluir obligat
 ### 7.2 Pasos detallados (incluyendo comandos y herramientas)
 
 **Flujo:**  
-Proceso 100% mediante comandos, con integración en `main` dejando un único commit (squash), sin uso de Pull Requests.
+Proceso 100 % mediante comandos, con integración en `main` dejando un único commit (squash), sin uso de Pull Requests.
 
 ---
 
 #### Preparación (repositorio limpio y `main` actualizado)
 
-```
-
 git status
 git checkout main
 git pull --rebase origin main
 
-```
+scss
+Copiar código
 
 (Optativo) Ver el último commit como referencia para la defensa:
 
-```
-
 git log -1 --oneline --decorate
 
-```
+yaml
+Copiar código
 
 ---
 
@@ -583,12 +580,11 @@ La issue incluye: objetivo, alcance, criterios de aceptación y plan de verifica
 
 #### Crear rama de trabajo
 
-```
-
 git checkout -b featuretask/TASK-CSV-enforce-description
 git branch --show-current
 
-```
+yaml
+Copiar código
 
 ---
 
@@ -597,15 +593,16 @@ git branch --show-current
 **Backend**
 
 - Archivo: `app/modules/tabular/forms.py`
-- Acción: añadir `"Description"` a `FIFA_REQUIRED_COLUMNS`.
+- Acción: añadir `Description` a `FIFA_REQUIRED_COLUMNS`.
 
 Comando útil:
 
-```
-
 grep -R "FIFA_REQUIRED_COLUMNS" -n app/modules/tabular/forms.py
 
-```
+yaml
+Copiar código
+
+---
 
 **Tests / CSV fixtures**
 
@@ -614,12 +611,11 @@ grep -R "FIFA_REQUIRED_COLUMNS" -n app/modules/tabular/forms.py
 
 Comandos útiles:
 
-```
-
 ls -la app/modules/tabular/tests/data/
 grep -R "Description" -n app/modules/tabular/tests/data/ || true
 
-```
+yaml
+Copiar código
 
 ---
 
@@ -627,19 +623,17 @@ grep -R "Description" -n app/modules/tabular/tests/data/ || true
 
 **Tests automáticos**
 
-```
-
 pytest app/modules/tabular/tests/
 
-```
+markdown
+Copiar código
 
 **Lint (si aplica)**
 
-```
-
 flake8
 
-```
+markdown
+Copiar código
 
 **Verificación manual**
 
@@ -648,161 +642,130 @@ flake8
 
 Si el proyecto se levanta con Docker:
 
-```
-
 docker compose up --build
 docker compose logs -f
 
-```
+yaml
+Copiar código
 
 ---
 
 #### Commit en la rama
-
-```
 
 git status
 git diff
 git add app/modules/tabular/forms.py app/modules/tabular/tests/data
 git commit -m "feat(tabular): require Description column in CSV uploads"
 
-```
+yaml
+Copiar código
 
 ---
 
-## Integración a `main` con squash real (sin PR)
+### Integración a `main` con squash real (sin Pull Request)
 
 El squash se realiza **en local**, antes del merge, para que `main` reciba un único commit.
 
 ---
 
-### 7.2.1 Rebase de la rama contra `main` (evitar conflictos)
-
-```
+#### Rebase de la rama contra `main`
 
 git checkout main
 git pull --rebase origin main
 git checkout featuretask/TASK-CSV-enforce-description
 git rebase main
 
-```
+powershell
+Copiar código
 
 Si hay conflictos:
 
-```
-
 git status
 
-```
+css
+Copiar código
 
 Resolver conflictos editando archivos y continuar:
-
-```
 
 git add <ficheros-resueltos>
 git rebase --continue
 
-```
+yaml
+Copiar código
 
 ---
 
-### 7.2.2 Squash local (convertir la rama en un solo commit)
-
-Opción recomendada: `reset --soft` contra `main`.
-
-```
+#### Squash local (un solo commit)
 
 git reset --soft main
 git commit -m "feat(tabular): require Description column in CSV uploads"
 
-```
+css
+Copiar código
 
 Verificación del historial:
-
-```
 
 git log --oneline --decorate -n 10
 git cherry -v main
 
-```
+yaml
+Copiar código
 
 ---
 
-### 7.2.3 Merge a `main` usando comando
-
-```
+#### Merge a `main` usando comandos
 
 git checkout main
 git merge --ff-only featuretask/TASK-CSV-enforce-description
 
-```
-
-Si no fuera fast-forward (caso raro si el rebase fue correcto):
-
-- Repetir el rebase y reintentar `--ff-only`, o
-- Permitir merge commit (no recomendado si se exige squash limpio).
+yaml
+Copiar código
 
 ---
 
-### 7.2.4 Tests finales en `main` (antes del push)
-
-```
+#### Tests finales en `main`
 
 pytest app/modules/tabular/tests/
 
-```
+scss
+Copiar código
 
 (Optativo) Lint:
 
-```
-
 flake8
 
-```
+yaml
+Copiar código
 
 ---
 
-### 7.2.5 Push a `main`
-
-```
+#### Push a `main`
 
 git push origin main
 
-```
+yaml
+Copiar código
 
 ---
 
-#### Limpieza de ramas (opcional, recomendado)
-
-Borrar rama local:
-
-```
+#### Limpieza de ramas (opcional)
 
 git branch -d featuretask/TASK-CSV-enforce-description
-
-```
-
-Borrar rama remota (si existe):
-
-```
-
 git push origin --delete featuretask/TASK-CSV-enforce-description
 
-```
+yaml
+Copiar código
 
 ---
 
 #### Verificación post-merge
 
-Confirmar que `main` contiene el commit squash:
-
-```
-
 git log --oneline --decorate -n 15
 
-```
+yaml
+Copiar código
 
-Si existen workflows (GitHub Actions), comprobar que finalizan correctamente.
+Revisar que los workflows (si existen) finalizan correctamente.
 
 ---
 
@@ -818,13 +781,10 @@ Cerrar la issue indicando que:
 
 ---
 
-## Resultado esperado
+### Resultado esperado
 
-La subida de CSV queda endurecida:  
-sin `Description` se rechaza, con `Description` funciona correctamente.  
-El cambio se integra en `main` sin Pull Request, usando `git merge` y dejando un único commit squash, garantizando trazabilidad y un historial limpio.
-```
-
+La subida de CSV queda endurecida: sin `Description` se rechaza y con `Description` funciona correctamente.  
+El cambio se integra en `main` sin Pull Request, usando `git merge` y dejando un único commit squash, garantiza
 
 
 
