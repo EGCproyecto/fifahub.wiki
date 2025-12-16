@@ -525,125 +525,313 @@ Todos los miembros usaron el mismo entorno de desarrollo.
 
 ---
 
-# 7. Ejercicio de propuesta de cambio (guía operativa)
+## 7. Ejercicio de propuesta de cambio (guía operativa)
 
-## 7.1 Cambio propuesto
+### 7.1 Cambio propuesto
 
-**Título:** Mejora de la sección Explore mediante filtros avanzados de datasets
+**Título:** Endurecimiento del esquema de subida de CSV: columna `Description` obligatoria
 
-**Objetivo:**  
-Ampliar la funcionalidad de la sección *Explore* incorporando nuevos filtros basados en métricas ya existentes en el sistema (por ejemplo, número de descargas o pertenencia a *Trending Datasets*), con el fin de facilitar a los usuarios la localización de datasets relevantes y mejorar la experiencia de exploración.
+**Objetivo:**
+A partir de este cambio, cualquier CSV subido al sistema deberá incluir obligatoriamente la columna `Description` en la cabecera. Si el CSV no la contiene, el sistema debe rechazar la subida con un mensaje de error claro (demostrable en la defensa). 
 
 **Criterios de aceptación:**
-- [ ] El usuario puede filtrar datasets por un número mínimo de descargas.
-- [ ] El usuario puede mostrar únicamente datasets marcados como *trending*.
-- [ ] Los filtros son compatibles con la búsqueda existente en *Explore*.
-- [ ] El rendimiento del sistema no se ve afectado negativamente.
-- [ ] No se rompe ninguna funcionalidad existente relacionada con la exploración o visualización de datasets.
+
+* El sistema rechaza la subida de cualquier CSV que no incluya `Description` en la cabecera.
+* El sistema acepta CSVs que sí incluyen `Description`.
+* El error indica explícitamente que falta `Description`.
+* No se rompe ninguna funcionalidad existente relacionada con upload/exploración/visualización.
+* Los tests del módulo tabular pasan tras el cambio. 
 
 ---
 
-## 7.2 Pasos detallados (incluyendo comandos y herramientas)
+### 7.2 Pasos detallados (incluyendo comandos y herramientas)
 
-### Crear issue
-
-Se crea una issue en el repositorio describiendo el cambio propuesto, incluyendo objetivo, alcance y criterios de aceptación.
-
-**Crear issue:**  
-`Issue: Add advanced filters to Explore section`
-
-La issue debe contener:
-- Descripción del problema o mejora.
-- Objetivo del cambio.
-- Criterios de aceptación.
-- Impacto esperado (backend / frontend).
+> Nota: incluyo un flujo completo con **squash a main** (vía PR o vía CLI si tu repo lo permite). Si el proyecto exige “merge directo sin PR”, igualmente puedes hacer squash local y empujar.
 
 ---
 
-### Crear rama desde trunk/main
+#### 1) Preparación local (estado limpio y actualizado)
 
-Aunque el proyecto permite el merge directo, el desarrollo puede realizarse inicialmente en una rama local para aislar el cambio.
+Comprobar estado y sincronizar con `main`:
 
+```bash
+git status
+git checkout main
+git pull --rebase origin main
+```
 
-_git checkout main_
-_git pull_
-_git checkout -b feat/filters-explore_
+(Optativo pero recomendable) Crear tag local/nota para la defensa antes de tocar nada:
 
-## Implementación
-
-Se implementa el cambio respetando la arquitectura existente del sistema.
-
-### Archivos a tocar (ejemplo)
-
-#### Backend
-- Controlador de la vista *Explore*.
-- Servicio o repositorio de consulta de datasets.
-
-#### Frontend
-- Plantilla HTML de *Explore*.
-- Controles de formulario para los filtros.
-
-#### Base de datos
-- No se requieren cambios estructurales; se reutilizan métricas existentes.
+```bash
+git log -1 --oneline
+```
 
 ---
 
-## Tests locales
+#### 2) Crear issue
 
-Ejecutar los tests disponibles en el proyecto y realizar verificación manual.
+**Issue:** `[TASK] Enforce Description column in CSV uploads` 
 
+Contenido mínimo:
 
-_pytest_
+* Descripción / objetivo
+* Alcance (backend + tests; no DB)
+* Criterios de aceptación
+* Plan de verificación manual y tests
 
-Además, se comprueba manualmente:
+---
 
-- Aplicación correcta de los filtros.
-- Compatibilidad con la búsqueda existente.
-- Correcta visualización de resultados.
+#### 3) Crear rama de trabajo
 
-### Formato / lint (si aplica)
+```bash
+git checkout -b featuretask/TASK-CSV-enforce-description
+```
 
-Si el proyecto dispone de herramientas de formato o análisis estático, se ejecutan antes de integrar el cambio.
+Verificar que estás en la rama:
 
-- `flake8`
+```bash
+git branch --show-current
+```
 
-Si no existe linter configurado, se realiza revisión manual de estilo y consistencia.
+---
 
-### Commit (conventional commits si aplica)
+#### 4) Implementación (código)
 
-Añadir los cambios y realizar un commit descriptivo y trazable.
+**Backend**
 
+* **Archivo:** `app/modules/tabular/forms.py`
+* Añadir `"Description"` a `FIFA_REQUIRED_COLUMNS`. 
 
-git add .
-git commit -m "feat(explore): add advanced dataset filters"
+Comandos útiles:
 
-### Integración (merge directo)
+```bash
+# Buscar la constante en el repo
+grep -R "FIFA_REQUIRED_COLUMNS" -n app/modules/tabular/forms.py
+```
 
-Siguiendo las normas del proyecto, el cambio se integra directamente en la rama principal, sin Pull Requests.
+**Tests / fixtures**
 
-_git checkout main_
-_git merge feat/filters-explore_
-_git push_
+* **Carpeta:** `app/modules/tabular/tests/data/`
+* Actualizar todos los `*.csv` para incluir la columna `Description` y valores por fila. 
 
-### Verificación post-merge
+Comandos útiles:
 
-Tras la integración:
+```bash
+ls -la app/modules/tabular/tests/data/
+grep -R "Description" -n app/modules/tabular/tests/data/ || true
+```
 
-- Comprobar la ejecución de los workflows de GitHub Actions (si están configurados).
-- Levantar el sistema en local mediante Docker y verificar el correcto funcionamiento de Explore.
-- Confirmar que no aparecen errores nuevos en los logs.
+---
 
-### Cierre de issue y documentación
+#### 5) Validación local (tests + verificación manual)
 
-Una vez validado el cambio:
+**Tests**
 
-- Cerrar la issue asociada indicando que los criterios de aceptación se han cumplido.
-- Añadir referencias a los commits relevantes.
-- Actualizar la documentación del proyecto (Wiki o Markdown) si procede.
+```bash
+pytest app/modules/tabular/tests/
+```
 
-### Resultado esperado
+(Optativo) Si usáis cobertura o flags:
 
-La sección **Explore** ofrece nuevos filtros que permiten a los usuarios localizar datasets relevantes de forma más eficiente, manteniendo la estabilidad del sistema y la trazabilidad completa del cambio (issue → commits → verificación).
+```bash
+pytest -q app/modules/tabular/tests/
+```
+
+**Lint / formato (si aplica)**
+
+```bash
+flake8
+```
+
+Si no hay linter configurado, revisión manual + asegurar que no introduces imports sin usar, etc.
+
+**Verificación manual (para enseñar en defensa)**
+
+1. Probar subida de CSV **sin** `Description` → debe fallar con error.
+2. Probar subida de CSV **con** `Description` → debe aceptar. 
+
+(Comandos típicos si levantáis el proyecto con Docker; ajusta al repo real si aplica)
+
+```bash
+docker compose up --build
+docker compose logs -f
+```
+
+---
+
+#### 6) Preparar commit(s)
+
+Ver qué ha cambiado:
+
+```bash
+git status
+git diff
+```
+
+Añadir ficheros:
+
+```bash
+git add app/modules/tabular/forms.py app/modules/tabular/tests/data
+```
+
+Commit con conventional commits:
+
+```bash
+git commit -m "feat(tabular): require Description column in CSV uploads"
+```
+
+(Optativo) Ver historial de la rama:
+
+```bash
+git log --oneline --decorate -n 10
+```
+
+---
+
+#### 7) Rebase contra main (recomendado antes del squash)
+
+Actualizar `main` y rebasar la rama para evitar conflictos:
+
+```bash
+git checkout main
+git pull --rebase origin main
+git checkout featuretask/TASK-CSV-enforce-description
+git rebase main
+```
+
+Si hay conflictos:
+
+```bash
+git status
+# resolver conflictos en ficheros
+git add <ficheros-resueltos>
+git rebase --continue
+```
+
+---
+
+#### 8) Push de la rama
+
+```bash
+git push -u origin featuretask/TASK-CSV-enforce-description
+```
+
+---
+
+## 9) Merge a main con squash (opción recomendada)
+
+### Opción A — Squash merge vía GitHub (PR)
+
+1. Abrir PR de `featuretask/TASK-CSV-enforce-description` hacia `main`.
+2. Elegir **“Squash and merge”**.
+3. Título sugerido del squash commit:
+
+   * `feat(tabular): require Description column in CSV uploads`
+
+Tras el merge:
+
+```bash
+git checkout main
+git pull --rebase origin main
+```
+
+(Optativo) Borrar rama remota y local:
+
+```bash
+git push origin --delete featuretask/TASK-CSV-enforce-description
+git branch -d featuretask/TASK-CSV-enforce-description
+```
+
+---
+
+### Opción B — Squash local y push a main (sin PR)
+
+> Útil si el proyecto permite “merge directo” pero quieres que en `main` quede **un único commit**.
+
+1. Asegurar que la rama está al día:
+
+```bash
+git checkout main
+git pull --rebase origin main
+git checkout featuretask/TASK-CSV-enforce-description
+git rebase main
+```
+
+2. Hacer squash (de **todos** los commits de la rama en uno):
+
+* Si tu rama tiene varios commits y quieres squashearlos todos:
+
+  * Usa `git reset --soft` contra `main` y crea un único commit.
+
+```bash
+git reset --soft main
+git commit -m "feat(tabular): require Description column in CSV uploads"
+```
+
+3. Volver a `main` y hacer merge fast-forward (quedará un solo commit nuevo):
+
+```bash
+git checkout main
+git merge --ff-only featuretask/TASK-CSV-enforce-description
+```
+
+4. Ejecutar tests una última vez (recomendado):
+
+```bash
+pytest app/modules/tabular/tests/
+```
+
+5. Push a `main`:
+
+```bash
+git push origin main
+```
+
+6. Limpieza de ramas (opcional):
+
+```bash
+git branch -d featuretask/TASK-CSV-enforce-description
+git push origin --delete featuretask/TASK-CSV-enforce-description
+```
+
+---
+
+### 10) Verificación post-merge
+
+* Confirmar que `main` contiene el commit squash:
+
+```bash
+git log --oneline --decorate -n 15
+```
+
+* Confirmar que tests siguen verdes en `main`:
+
+```bash
+pytest app/modules/tabular/tests/
+```
+
+* Si hay GitHub Actions, revisar el workflow en la pestaña Actions.
+
+---
+
+### 11) Cierre de issue y documentación
+
+* Cerrar la issue indicando:
+
+  * “Se añade `Description` como requerida en validación”
+  * “Se actualizan fixtures de tests”
+  * “Tests pasan: `pytest app/modules/tabular/tests/`”
+  * “Verificación manual: upload con/sin `Description` (OK/KO)”
+* Referenciar el commit squash y el PR (si aplica). 
+
+---
+
+## Resultado esperado
+
+* Subir un CSV **sin** `Description` → error visible y consistente.
+* Subir un CSV **con** `Description` → subida correcta.
+* Tests del módulo tabular pasan y el cambio llega a `main` como **un único commit squash**, dejando trazabilidad completa (issue → rama → commit → verificación → merge). 
+
 
 
 
