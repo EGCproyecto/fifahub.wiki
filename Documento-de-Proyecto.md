@@ -525,312 +525,213 @@ Todos los miembros usaron el mismo entorno de desarrollo.
 
 ---
 
-## 7. Ejercicio de propuesta de cambio (guía operativa)
+7. Ejercicio de propuesta de cambio 
+7.1 Cambio propuesto
 
-### 7.1 Cambio propuesto
+Título: Endurecimiento del esquema de subida de CSV: columna Description obligatoria
 
-**Título:** Endurecimiento del esquema de subida de CSV: columna `Description` obligatoria
+Objetivo:
+A partir de este cambio, cualquier CSV subido al sistema deberá incluir obligatoriamente la columna Description en la cabecera. Si el CSV no la contiene, el sistema debe rechazar la subida con un mensaje de error claro (demostrable en la defensa). 
 
-**Objetivo:**
-A partir de este cambio, cualquier CSV subido al sistema deberá incluir obligatoriamente la columna `Description` en la cabecera. Si el CSV no la contiene, el sistema debe rechazar la subida con un mensaje de error claro (demostrable en la defensa). 
 
-**Criterios de aceptación:**
 
-* El sistema rechaza la subida de cualquier CSV que no incluya `Description` en la cabecera.
-* El sistema acepta CSVs que sí incluyen `Description`.
-* El error indica explícitamente que falta `Description`.
-* No se rompe ninguna funcionalidad existente relacionada con upload/exploración/visualización.
-* Los tests del módulo tabular pasan tras el cambio. 
+Criterios de aceptación:
 
----
+El sistema rechaza la subida de cualquier CSV que no incluya Description en la cabecera.
 
-### 7.2 Pasos detallados (incluyendo comandos y herramientas)
+El sistema acepta CSVs que sí incluyen Description.
 
-> Nota: incluyo un flujo completo con **squash a main** (vía PR o vía CLI si tu repo lo permite). Si el proyecto exige “merge directo sin PR”, igualmente puedes hacer squash local y empujar.
+El mensaje de error indica claramente que falta Description.
 
----
+No se rompe ninguna funcionalidad existente relacionada con la subida/visualización de datasets.
 
-#### 1) Preparación local (estado limpio y actualizado)
+Los tests del módulo tabular pasan tras el cambio. 
 
-Comprobar estado y sincronizar con `main`:
 
-```bash
+
+7.2 Pasos detallados (incluyendo comandos y herramientas)
+
+Flujo 100% con merge a main vía comandos, dejando un único commit (squash) integrado.
+
+1) Preparación (repositorio limpio y main actualizado)
 git status
 git checkout main
 git pull --rebase origin main
-```
 
-(Optativo pero recomendable) Crear tag local/nota para la defensa antes de tocar nada:
 
-```bash
-git log -1 --oneline
-```
+(Optativo) Ver el último commit para referencia en defensa:
 
----
+git log -1 --oneline --decorate
 
-#### 2) Crear issue
+2) Crear issue (trazabilidad)
 
-**Issue:** `[TASK] Enforce Description column in CSV uploads` 
+Issue: [TASK] Enforce Description column in CSV uploads 
 
-Contenido mínimo:
 
-* Descripción / objetivo
-* Alcance (backend + tests; no DB)
-* Criterios de aceptación
-* Plan de verificación manual y tests
 
----
+Incluye: objetivo, alcance, criterios de aceptación y plan de verificación manual.
 
-#### 3) Crear rama de trabajo
-
-```bash
+3) Crear rama de trabajo
 git checkout -b featuretask/TASK-CSV-enforce-description
-```
-
-Verificar que estás en la rama:
-
-```bash
 git branch --show-current
-```
 
----
+4) Implementación
 
-#### 4) Implementación (código)
+Backend
 
-**Backend**
+Archivo: app/modules/tabular/forms.py
 
-* **Archivo:** `app/modules/tabular/forms.py`
-* Añadir `"Description"` a `FIFA_REQUIRED_COLUMNS`. 
+Añadir "Description" a FIFA_REQUIRED_COLUMNS. 
+
+
 
 Comandos útiles:
 
-```bash
-# Buscar la constante en el repo
 grep -R "FIFA_REQUIRED_COLUMNS" -n app/modules/tabular/forms.py
-```
 
-**Tests / fixtures**
 
-* **Carpeta:** `app/modules/tabular/tests/data/`
-* Actualizar todos los `*.csv` para incluir la columna `Description` y valores por fila. 
+Tests / CSV fixtures
+
+Carpeta: app/modules/tabular/tests/data/
+
+Añadir Description a cabecera + valor por fila en todos los CSV. 
+
+
 
 Comandos útiles:
 
-```bash
 ls -la app/modules/tabular/tests/data/
 grep -R "Description" -n app/modules/tabular/tests/data/ || true
-```
 
----
+5) Tests locales + verificación manual
 
-#### 5) Validación local (tests + verificación manual)
+Tests
 
-**Tests**
-
-```bash
 pytest app/modules/tabular/tests/
-```
 
-(Optativo) Si usáis cobertura o flags:
 
-```bash
-pytest -q app/modules/tabular/tests/
-```
+Lint (si aplica)
 
-**Lint / formato (si aplica)**
-
-```bash
 flake8
-```
 
-Si no hay linter configurado, revisión manual + asegurar que no introduces imports sin usar, etc.
 
-**Verificación manual (para enseñar en defensa)**
+Verificación manual 
 
-1. Probar subida de CSV **sin** `Description` → debe fallar con error.
-2. Probar subida de CSV **con** `Description` → debe aceptar. 
+Subir CSV sin Description → debe fallar con error.
 
-(Comandos típicos si levantáis el proyecto con Docker; ajusta al repo real si aplica)
+Subir CSV con Description → debe funcionar. 
 
-```bash
+
+
+
+
 docker compose up --build
 docker compose logs -f
-```
 
----
-
-#### 6) Preparar commit(s)
-
-Ver qué ha cambiado:
-
-```bash
+6) Commit en la rama
 git status
 git diff
-```
-
-Añadir ficheros:
-
-```bash
 git add app/modules/tabular/forms.py app/modules/tabular/tests/data
-```
-
-Commit con conventional commits:
-
-```bash
 git commit -m "feat(tabular): require Description column in CSV uploads"
-```
 
-(Optativo) Ver historial de la rama:
+7) Integración a main con squash real
 
-```bash
-git log --oneline --decorate -n 10
-```
+el squash lo hacemos en local antes del merge, para que main reciba un único commit.
 
----
-
-#### 7) Rebase contra main (recomendado antes del squash)
-
-Actualizar `main` y rebasar la rama para evitar conflictos:
-
-```bash
+7.1 Rebase de la rama contra main (para evitar conflictos)
 git checkout main
 git pull --rebase origin main
 git checkout featuretask/TASK-CSV-enforce-description
 git rebase main
-```
+
 
 Si hay conflictos:
 
-```bash
 git status
-# resolver conflictos en ficheros
+# resuelves conflictos editando archivos
 git add <ficheros-resueltos>
 git rebase --continue
-```
 
----
+7.2 Squash local (convertir la rama en 1 solo commit)
+Opción recomendada (robusta): reset --soft contra main
 
-#### 8) Push de la rama
+Esto “aplana” todo lo de la rama en staging y crea un único commit nuevo.
 
-```bash
-git push -u origin featuretask/TASK-CSV-enforce-description
-```
-
----
-
-## 9) Merge a main con squash (opción recomendada)
-
-### Opción A — Squash merge vía GitHub (PR)
-
-1. Abrir PR de `featuretask/TASK-CSV-enforce-description` hacia `main`.
-2. Elegir **“Squash and merge”**.
-3. Título sugerido del squash commit:
-
-   * `feat(tabular): require Description column in CSV uploads`
-
-Tras el merge:
-
-```bash
-git checkout main
-git pull --rebase origin main
-```
-
-(Optativo) Borrar rama remota y local:
-
-```bash
-git push origin --delete featuretask/TASK-CSV-enforce-description
-git branch -d featuretask/TASK-CSV-enforce-description
-```
-
----
-
-### Opción B — Squash local y push a main (sin PR)
-
-> Útil si el proyecto permite “merge directo” pero quieres que en `main` quede **un único commit**.
-
-1. Asegurar que la rama está al día:
-
-```bash
-git checkout main
-git pull --rebase origin main
-git checkout featuretask/TASK-CSV-enforce-description
-git rebase main
-```
-
-2. Hacer squash (de **todos** los commits de la rama en uno):
-
-* Si tu rama tiene varios commits y quieres squashearlos todos:
-
-  * Usa `git reset --soft` contra `main` y crea un único commit.
-
-```bash
 git reset --soft main
 git commit -m "feat(tabular): require Description column in CSV uploads"
-```
 
-3. Volver a `main` y hacer merge fast-forward (quedará un solo commit nuevo):
 
-```bash
+Verifica que ahora la rama tiene un único commit encima de main:
+
+git log --oneline --decorate -n 10
+git cherry -v main
+
+7.3 Merge a main usando comando 
+
+Volvemos a main y hacemos merge (debería ser fast-forward si está rebasada):
+
 git checkout main
 git merge --ff-only featuretask/TASK-CSV-enforce-description
-```
 
-4. Ejecutar tests una última vez (recomendado):
 
-```bash
+Si por cualquier motivo no fuera FF (raro si rebasaste), tienes dos alternativas:
+
+Repetir rebase y reintentar el --ff-only
+
+O permitir merge commit (pero ya no sería squash “limpio”)
+
+7.4 Tests finales en main (antes de push)
 pytest app/modules/tabular/tests/
-```
 
-5. Push a `main`:
 
-```bash
+(Optativo) Lint:
+
+flake8
+
+7.5 Push a main
 git push origin main
-```
 
-6. Limpieza de ramas (opcional):
+8) Limpieza de ramas (opcional, recomendado)
 
-```bash
+Borrar rama local:
+
 git branch -d featuretask/TASK-CSV-enforce-description
+
+
+Si también queréis limpiar remoto :
+
 git push origin --delete featuretask/TASK-CSV-enforce-description
-```
 
----
+9) Verificación post-merge
 
-### 10) Verificación post-merge
+Confirmar que main tiene el commit squash:
 
-* Confirmar que `main` contiene el commit squash:
-
-```bash
 git log --oneline --decorate -n 15
-```
 
-* Confirmar que tests siguen verdes en `main`:
 
-```bash
-pytest app/modules/tabular/tests/
-```
+Si hay workflows (Actions), revisar que quedan en verde.
 
-* Si hay GitHub Actions, revisar el workflow en la pestaña Actions.
+10) Cierre de issue y documentación
 
----
+Cerrar issue indicando que:
 
-### 11) Cierre de issue y documentación
+Description es obligatoria en la validación.
 
-* Cerrar la issue indicando:
+fixtures CSV actualizados.
 
-  * “Se añade `Description` como requerida en validación”
-  * “Se actualizan fixtures de tests”
-  * “Tests pasan: `pytest app/modules/tabular/tests/`”
-  * “Verificación manual: upload con/sin `Description` (OK/KO)”
-* Referenciar el commit squash y el PR (si aplica). 
+pytest app/modules/tabular/tests/ pasa.
 
----
+verificación manual realizada (upload KO/OK).
 
-## Resultado esperado
+Referenciar el commit final (hash) en el comentario de cierre. 
 
-* Subir un CSV **sin** `Description` → error visible y consistente.
-* Subir un CSV **con** `Description` → subida correcta.
-* Tests del módulo tabular pasan y el cambio llega a `main` como **un único commit squash**, dejando trazabilidad completa (issue → rama → commit → verificación → merge). 
+
+
+Resultado esperado
+
+La subida de CSV queda “endurecida”: sin Description se rechaza, con Description funciona. El cambio se integra en main sin Pull Request, usando git merge y dejando un único commit squash para máxima trazabilidad y limpieza del historial. 
+
+
 
 
 
