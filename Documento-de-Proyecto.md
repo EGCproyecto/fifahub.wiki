@@ -529,263 +529,405 @@ Todos los miembros usaron el mismo entorno de desarrollo.
 
 ### 7.1 Cambio propuesto
 
-**Título:** Endurecimiento del esquema de subida de CSV: columna `Description` obligatoria
+Título: Endurecimiento del esquema de subida de CSV: columna Description obligatoria
 
-**Objetivo:**  
-A partir de este cambio, cualquier CSV subido al sistema deberá incluir obligatoriamente la columna `Description` en la cabecera. Si el CSV no la contiene, el sistema debe rechazar la subida con un mensaje de error claro (demostrable en la defensa).
+Objetivo:
+A partir de este cambio, cualquier CSV subido al sistema deberá incluir obligatoriamente la columna Description en la cabecera.
+Si el CSV no la contiene, el sistema debe rechazar la subida con un mensaje de error claro (demostrable en la defensa).
 
-**Criterios de aceptación:**
+Criterios de aceptación:
 
-- El sistema rechaza la subida de cualquier CSV que no incluya `Description` en la cabecera.
-- El sistema acepta CSVs que sí incluyen `Description`.
-- El mensaje de error indica claramente que falta `Description`.
+- El sistema rechaza la subida de cualquier CSV que no incluya Description en la cabecera.
+- El sistema acepta CSVs que sí incluyen Description.
+- El mensaje de error indica claramente que falta Description.
 - No se rompe ninguna funcionalidad existente relacionada con la subida o visualización de datasets.
 - Los tests del módulo tabular pasan tras el cambio.
 
----
+--------------------------------------------------
 
 ### 7.2 Pasos detallados (incluyendo comandos y herramientas)
 
-**Flujo:**  
-Proceso 100 % mediante comandos, con integración en `main` dejando un único commit (squash), sin uso de Pull Requests.
+Flujo 100 % mediante comandos, con integración en main dejando un único commit (squash).
+No se usan Pull Requests.
 
----
+--------------------------------------------------
 
-#### Preparación (repositorio limpio y `main` actualizado)
+Preparación (repositorio limpio y main actualizado)
 
 git status
 git checkout main
 git pull --rebase origin main
 
-scss
-Copiar código
-
 (Optativo) Ver el último commit como referencia para la defensa:
 
 git log -1 --oneline --decorate
 
-yaml
-Copiar código
+--------------------------------------------------
 
----
+Crear issue (trazabilidad)
 
-#### Crear issue (trazabilidad)
+Issue: [TASK] Enforce Description column in CSV uploads
 
-**Issue:**  
-`[TASK] Enforce Description column in CSV uploads`
+La issue incluye:
+- Objetivo
+- Alcance
+- Criterios de aceptación
+- Plan de verificación manual
 
-La issue incluye: objetivo, alcance, criterios de aceptación y plan de verificación manual.
+--------------------------------------------------
 
----
-
-#### Crear rama de trabajo
+Crear rama de trabajo
 
 git checkout -b featuretask/TASK-CSV-enforce-description
 git branch --show-current
 
-yaml
-Copiar código
+--------------------------------------------------
 
----
+Implementación
 
-#### Implementación
+Backend
 
-**Backend**
-
-- Archivo: `app/modules/tabular/forms.py`
-- Acción: añadir `Description` a `FIFA_REQUIRED_COLUMNS`.
+Archivo: app/modules/tabular/forms.py
+Acción: añadir "Description" a FIFA_REQUIRED_COLUMNS.
 
 Comando útil:
 
 grep -R "FIFA_REQUIRED_COLUMNS" -n app/modules/tabular/forms.py
 
-yaml
-Copiar código
+--------------------------------------------------
 
----
+Tests / CSV fixtures
 
-**Tests / CSV fixtures**
-
-- Carpeta: `app/modules/tabular/tests/data/`
-- Acción: añadir `Description` a la cabecera y un valor por fila en todos los CSV.
+Carpeta: app/modules/tabular/tests/data/
+Acción: añadir Description a la cabecera y un valor por fila en todos los CSV.
 
 Comandos útiles:
 
 ls -la app/modules/tabular/tests/data/
 grep -R "Description" -n app/modules/tabular/tests/data/ || true
 
-yaml
-Copiar código
+--------------------------------------------------
 
----
+Tests locales y verificación manual
 
-#### Tests locales y verificación manual
-
-**Tests automáticos**
+Tests automáticos:
 
 pytest app/modules/tabular/tests/
 
-markdown
-Copiar código
-
-**Lint (si aplica)**
+Lint (si aplica):
 
 flake8
 
-markdown
-Copiar código
+Verificación manual:
 
-**Verificación manual**
-
-- Subir CSV sin `Description` → debe fallar con error.
-- Subir CSV con `Description` → debe funcionar correctamente.
+- Subir CSV sin Description -> debe fallar con error.
+- Subir CSV con Description -> debe funcionar correctamente.
 
 Si el proyecto se levanta con Docker:
 
 docker compose up --build
 docker compose logs -f
 
-yaml
-Copiar código
+--------------------------------------------------
 
----
-
-#### Commit en la rama
+Commit en la rama
 
 git status
 git diff
 git add app/modules/tabular/forms.py app/modules/tabular/tests/data
 git commit -m "feat(tabular): require Description column in CSV uploads"
 
-yaml
-Copiar código
+--------------------------------------------------
 
----
+Integración a main con squash real (sin Pull Request)
 
-### Integración a `main` con squash real (sin Pull Request)
+El squash se realiza en local antes del merge.
 
-El squash se realiza **en local**, antes del merge, para que `main` reciba un único commit.
-
----
-
-#### Rebase de la rama contra `main`
+Rebase de la rama contra main:
 
 git checkout main
 git pull --rebase origin main
 git checkout featuretask/TASK-CSV-enforce-description
 git rebase main
 
-powershell
-Copiar código
-
 Si hay conflictos:
 
 git status
-
-css
-Copiar código
-
-Resolver conflictos editando archivos y continuar:
-
-git add <ficheros-resueltos>
+(resolver conflictos)
+git add <ficheros>
 git rebase --continue
 
-yaml
-Copiar código
+--------------------------------------------------
 
----
-
-#### Squash local (un solo commit)
+Squash local (un solo commit):
 
 git reset --soft main
 git commit -m "feat(tabular): require Description column in CSV uploads"
-
-css
-Copiar código
 
 Verificación del historial:
 
 git log --oneline --decorate -n 10
 git cherry -v main
 
-yaml
-Copiar código
+--------------------------------------------------
 
----
-
-#### Merge a `main` usando comandos
+Merge a main usando comandos:
 
 git checkout main
 git merge --ff-only featuretask/TASK-CSV-enforce-description
 
-yaml
-Copiar código
+--------------------------------------------------
 
----
-
-#### Tests finales en `main`
+Tests finales en main:
 
 pytest app/modules/tabular/tests/
 
-scss
-Copiar código
-
-(Optativo) Lint:
+Lint (opcional):
 
 flake8
 
-yaml
-Copiar código
+--------------------------------------------------
 
----
-
-#### Push a `main`
+Push a main:
 
 git push origin main
 
-yaml
-Copiar código
+--------------------------------------------------
 
----
-
-#### Limpieza de ramas (opcional)
+Limpieza de ramas (opcional):
 
 git branch -d featuretask/TASK-CSV-enforce-description
 git push origin --delete featuretask/TASK-CSV-enforce-description
 
-yaml
-Copiar código
+--------------------------------------------------
 
----
-
-#### Verificación post-merge
+Verificación post-merge:
 
 git log --oneline --decorate -n 15
 
-yaml
-Copiar código
+--------------------------------------------------
 
-Revisar que los workflows (si existen) finalizan correctamente.
-
----
-
-#### Cierre de issue y documentación
+Cierre de issue y documentación
 
 Cerrar la issue indicando que:
-
-- `Description` es obligatoria en la validación.
+- Description es obligatoria en la validación.
 - Los CSV de tests han sido actualizados.
-- `pytest app/modules/tabular/tests/` pasa correctamente.
+- pytest app/modules/tabular/tests/ pasa correctamente.
 - Verificación manual realizada (upload KO / OK).
 - Referencia al commit final (hash).
 
----
+--------------------------------------------------
 
-### Resultado esperado
+Resultado esperado
 
-La subida de CSV queda endurecida: sin `Description` se rechaza y con `Description` funciona correctamente.  
-El cambio se integra en `main` sin Pull Request, usando `git merge` y dejando un único commit squash, garantiza
+La subida de CSV queda endurecida:
+- Sin Description se rechaza.
+- Con Description funciona correctamente.
 
+El cambio se integra en main sin Pull Request, usando git merge y dejando un único commit squash,
+garantizando trazabilidad y un historial limpio.
+
+## 7. Ejercicio de propuesta de cambio
+
+### 7.1 Cambio propuesto
+
+Título: Endurecimiento del esquema de subida de CSV: columna Description obligatoria
+
+Objetivo:
+A partir de este cambio, cualquier CSV subido al sistema deberá incluir obligatoriamente la columna Description en la cabecera.
+Si el CSV no la contiene, el sistema debe rechazar la subida con un mensaje de error claro (demostrable en la defensa).
+
+Criterios de aceptación:
+
+- El sistema rechaza la subida de cualquier CSV que no incluya Description en la cabecera.
+- El sistema acepta CSVs que sí incluyen Description.
+- El mensaje de error indica claramente que falta Description.
+- No se rompe ninguna funcionalidad existente relacionada con la subida o visualización de datasets.
+- Los tests del módulo tabular pasan tras el cambio.
+
+--------------------------------------------------
+
+### 7.2 Pasos detallados (incluyendo comandos y herramientas)
+
+Flujo 100 % mediante comandos, con integración en main dejando un único commit (squash).
+No se usan Pull Requests.
+
+--------------------------------------------------
+
+Preparación (repositorio limpio y main actualizado)
+
+git status
+git checkout main
+git pull --rebase origin main
+
+(Optativo) Ver el último commit como referencia para la defensa:
+
+git log -1 --oneline --decorate
+
+--------------------------------------------------
+
+Crear issue (trazabilidad)
+
+Issue: [TASK] Enforce Description column in CSV uploads
+
+La issue incluye:
+- Objetivo
+- Alcance
+- Criterios de aceptación
+- Plan de verificación manual
+
+--------------------------------------------------
+
+Crear rama de trabajo
+
+git checkout -b featuretask/TASK-CSV-enforce-description
+git branch --show-current
+
+--------------------------------------------------
+
+Implementación
+
+Backend
+
+Archivo: app/modules/tabular/forms.py
+Acción: añadir "Description" a FIFA_REQUIRED_COLUMNS.
+
+Comando útil:
+
+grep -R "FIFA_REQUIRED_COLUMNS" -n app/modules/tabular/forms.py
+
+--------------------------------------------------
+
+Tests / CSV fixtures
+
+Carpeta: app/modules/tabular/tests/data/
+Acción: añadir Description a la cabecera y un valor por fila en todos los CSV.
+
+Comandos útiles:
+
+ls -la app/modules/tabular/tests/data/
+grep -R "Description" -n app/modules/tabular/tests/data/ || true
+
+--------------------------------------------------
+
+Tests locales y verificación manual
+
+Tests automáticos:
+
+pytest app/modules/tabular/tests/
+
+Lint (si aplica):
+
+flake8
+
+Verificación manual:
+
+- Subir CSV sin Description -> debe fallar con error.
+- Subir CSV con Description -> debe funcionar correctamente.
+
+Si el proyecto se levanta con Docker:
+
+docker compose up --build
+docker compose logs -f
+
+--------------------------------------------------
+
+Commit en la rama
+
+git status
+git diff
+git add app/modules/tabular/forms.py app/modules/tabular/tests/data
+git commit -m "feat(tabular): require Description column in CSV uploads"
+
+--------------------------------------------------
+
+Integración a main con squash real (sin Pull Request)
+
+El squash se realiza en local antes del merge.
+
+Rebase de la rama contra main:
+
+git checkout main
+git pull --rebase origin main
+git checkout featuretask/TASK-CSV-enforce-description
+git rebase main
+
+Si hay conflictos:
+
+git status
+(resolver conflictos)
+git add <ficheros>
+git rebase --continue
+
+--------------------------------------------------
+
+Squash local (un solo commit):
+
+git reset --soft main
+git commit -m "feat(tabular): require Description column in CSV uploads"
+
+Verificación del historial:
+
+git log --oneline --decorate -n 10
+git cherry -v main
+
+--------------------------------------------------
+
+Merge a main usando comandos:
+
+git checkout main
+git merge --ff-only featuretask/TASK-CSV-enforce-description
+
+--------------------------------------------------
+
+Tests finales en main:
+
+pytest app/modules/tabular/tests/
+
+Lint (opcional):
+
+flake8
+
+--------------------------------------------------
+
+Push a main:
+
+git push origin main
+
+--------------------------------------------------
+
+Limpieza de ramas (opcional):
+
+git branch -d featuretask/TASK-CSV-enforce-description
+git push origin --delete featuretask/TASK-CSV-enforce-description
+
+--------------------------------------------------
+
+Verificación post-merge:
+
+git log --oneline --decorate -n 15
+
+--------------------------------------------------
+
+Cierre de issue y documentación
+
+Cerrar la issue indicando que:
+- Description es obligatoria en la validación.
+- Los CSV de tests han sido actualizados.
+- pytest app/modules/tabular/tests/ pasa correctamente.
+- Verificación manual realizada (upload KO / OK).
+- Referencia al commit final (hash).
+
+--------------------------------------------------
+
+Resultado esperado
+
+La subida de CSV queda endurecida:
+- Sin Description se rechaza.
+- Con Description funciona correctamente.
+
+El cambio se integra en main sin Pull Request, usando git merge y dejando un único commit squash,
+garantizando trazabilidad y un historial limpio.
 
 
 
